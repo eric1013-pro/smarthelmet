@@ -73,17 +73,17 @@ export const CINEMATIC_CHAPTERS: readonly CinematicChapter[] = [
     startSec: 6.2,
     endSec: 10.0,
     badgeEn: 'REAR MCU & POWER',
-    titleKo: '후면 Arduino Uno R3 · 2500mAh 전원부 · 초음파 #2',
-    subtitleKo: '후면 무게중심 균형 배치와 5색 점퍼 배선, 후방 사각지대 감지 초음파를 통합합니다.',
+    titleKo: '후면 Arduino Uno R3 · 2500mAh 전원부 결합',
+    subtitleKo: '후면 무게중심 균형 배치와 5색 점퍼 배선, 중앙 ATmega128 유선 UART 전송부를 통합합니다.',
   },
   {
     index: 3,
     code: '04',
     startSec: 10.0,
     endSec: 13.8,
-    badgeEn: '360° SENSOR ARRAY',
-    titleKo: '정수리 낙하물 센서 · 5방향 택트 · 양방향 LED 실장',
-    subtitleKo: '상부 HC-SR04 #1·능동 부저·5방향 충격 스위치·적/녹 LED와 확장 센서가 활성화됩니다.',
+    badgeEn: 'SENSOR & ALERT ARRAY',
+    titleKo: '정수리 낙하물 센서 · 5방향 택트 · 단일 적색 LED 실장',
+    subtitleKo: '상부 HC-SR04 #1·능동 부저·5방향 충격 스위치·단일 적색 LED와 내부 DHT 센서가 활성화됩니다.',
   },
   {
     index: 4,
@@ -92,7 +92,7 @@ export const CINEMATIC_CHAPTERS: readonly CinematicChapter[] = [
     endSec: 17.8,
     badgeEn: 'LIVE HAZARD RESPONSE',
     titleKo: '실시간 낙하물 감지 및 즉각 경보 작동',
-    subtitleKo: '65ms 시분할 초음파로 낙하물을 포착해 4Hz 적색 LED와 85dB 피에조 부저를 즉시 작동합니다.',
+    subtitleKo: '음속 c(T) 보정 상단 초음파로 낙하물을 포착해 4Hz 적색 LED와 85dB 피에조 부저를 즉시 작동합니다.',
   },
   {
     index: 5,
@@ -233,7 +233,7 @@ export function evaluateCinematicFrame(rawTimeSec: number): CinematicFrameState 
   let fallingProgress: number | null = null;
   let severity: HazardSeverity = 'SAFE';
   let redLedHz = 0;
-  let greenLedOn = timeSec >= 12.5;
+  const greenLedOn = false;
   let buzzerActive = false;
   let impactDirection: ImpactDirection = 'NONE';
 
@@ -243,7 +243,6 @@ export function evaluateCinematicFrame(rawTimeSec: number): CinematicFrameState 
     if (dropU >= 0.28) {
       severity = 'CRITICAL';
       redLedHz = 4;
-      greenLedOn = false;
       buzzerActive = true;
     }
     if (timeSec >= 16.05 && timeSec <= 17.35) {

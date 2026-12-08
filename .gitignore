@@ -1,8 +1,13 @@
 node_modules/
-build/
 dist/
 coverage/
 .DS_Store
 *.log
 .env*
-!.env.example
+
+# Local poster staging & submission artifacts
+poster/assets/
+poster/*_preview.png
+submission_sources/
+submission/
+

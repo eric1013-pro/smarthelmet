@@ -1,3 +1,5 @@
+import { evaluateDualHeatIndexAlarm } from './heatIndex';
+
 export type ImpactDirection = 'NONE' | 'NORTH' | 'SOUTH' | 'EAST' | 'WEST' | 'CROWN';
 
 export type HazardSeverity = 'SAFE' | 'WARNING' | 'CRITICAL';
@@ -11,11 +13,15 @@ export type ShellCoverMode = 'closed' | 'translucent' | 'open';
 export type OptionalSensorKey = 'dht11' | 'mq2' | 'ky037';
 
 export interface ModularConfig {
-  includeDht11: boolean;
+  includeDht11: boolean; // Helmet internal DHT22/DHT11 (A0)
   includeMq2: boolean;
   includeKy037: boolean;
-  ambientTempC: number;
-  rearObstacleCm: number;
+  ambientTempC: number; // External reference temperature (°C)
+  ambientHumidityPct?: number; // External reference RH (%)
+  innerTempC?: number; // Helmet interior temperature (°C)
+  innerHumidityPct?: number; // Helmet interior RH (%)
+  heatThresholdDiffC?: number; // Heat Index threshold (HI_in >= HI_out + diff, default 3.0°C)
+  rearObstacleCm?: number; // Legacy optional field (rear HC-SR04 #2 removed)
   gasPpm: number;
 }
 
@@ -53,10 +59,16 @@ export interface HazardInputs {
   fallingDistanceCm: number;
   fallingSpeedCmPerSec: number;
   impactDirection: ImpactDirection;
-  rearObstacleCm: number;
   gasPpm: number;
   includeMq2: boolean;
   activeWorkerCount: number; // 1..8
+  includeDht11?: boolean;
+  headTempC?: number;
+  headHumidityPct?: number;
+  ambientTempC?: number;
+  ambientHumidityPct?: number;
+  heatThresholdDiffC?: number;
+  rearObstacleCm?: number;
 }
 
 export interface HazardOutput {
@@ -121,16 +133,16 @@ export const BOM_PARTS: BomPartItem[] = [
   {
     id: 'hc-sr04-top',
     calloutNo: 2,
-    nameKo: '상단 낙하물 감지 초음파 센서 #1',
+    nameKo: '상단 낙하물 감지 초음파 센서 #1 (후방 #2 제거됨)',
     model: 'HC-SR04 (40kHz ToF)',
     qty: 1,
     zone: '정수리 상단 모듈 (+Y 지향)',
     weightG: 9,
     powerMw: 75,
-    mcuPins: 'Arduino D2 (TRIG), D3 (ECHO)',
+    mcuPins: 'Arduino D2 (TRIG), D3 (ECHO) · D4/D5 미사용',
     photoPath: '/assets/aistudio/IMG_7181_d6d2b996.jpeg',
     engineeringNote:
-      '연속 거리 미분(Δd/Δt) 낙하물 판별 알고리즘 + 65ms 시분할 발사로 #2 센서와 음향 혼선 차단.',
+      '후방 초음파 #2를 제거해 배선과 간섭을 줄이고, 상단 #1 센서의 Δd/Δt 낙하물 판별 및 DHT 온습도 기반 음속 c(T) 보정에 집중했습니다.',
   },
   {
     id: 'active-buzzer',
@@ -144,7 +156,7 @@ export const BOM_PARTS: BomPartItem[] = [
     mcuPins: 'Arduino D13 → 1kΩ → 2N2222 + 1N4148',
     photoPath: '/assets/aistudio/IMG_6101_9dd7dd89.png',
     engineeringNote:
-      'MCU GPIO 보호를 위해 NPN 트랜지스터 로우사이드 구동 + 플라이백 다이오드 적용. LED와 다중모달 연동.',
+      'MCU GPIO 보호를 위해 NPN 트랜지스터 로우사이드 구동 + 플라이백 다이오드 적용. 단일 적색 경고 LED(D11)와 연동.',
   },
   {
     id: 'tact-switches-5',
@@ -158,78 +170,78 @@ export const BOM_PARTS: BomPartItem[] = [
     mcuPins: 'Arduino D6(N), D7(S), D8(E), D9(W), D10(Top)',
     photoPath: '/assets/aistudio/IMG_7181_d6d2b996.jpeg',
     engineeringNote:
-      '폴리곤 외피와 안전모 모체 사이의 15mm 틈새에 배치. 외피 한쪽이 눌릴 때 인접 택트 스위치가 함께 연동 눌림되어 충격 방향 판별 정확도를 높입니다.',
+      '폴리곤 외피와 안전모 모체 사이의 15mm 틈새에 배치. 온습도 조건과 무관하게 충격 감지 시 즉시 5초 경보를 유지합니다.',
   },
   {
-    id: 'hc-sr04-rear',
+    id: 'led-red-front',
     calloutNo: 5,
-    nameKo: '후방 사각지대 초음파 센서 #2',
-    model: 'HC-SR04 (40kHz ToF)',
+    nameKo: '전면 단일 적색 경고 LED 모듈 (녹색 LED 제거됨)',
+    model: '5mm 고휘도 Red LED ×1 + 220Ω 직렬 저항',
     qty: 1,
-    zone: '후면 MCU 모듈 하우징 (-Z 지향)',
-    weightG: 9,
-    powerMw: 75,
-    mcuPins: 'Arduino D4 (TRIG), D5 (ECHO)',
-    photoPath: '/assets/aistudio/IMG_7181_d6d2b996.jpeg',
-    engineeringNote:
-      '후방 저속 장애물·배관 근접(30~200cm) 감시. 상단 센서와 65ms TDM 교대 트리거.',
-  },
-  {
-    id: 'leds-rg',
-    calloutNo: 6,
-    nameKo: '전면 최적화 경고 LED 모듈 (적색 1 + 녹색 1 · 최소화)',
-    model: '5mm 고휘도 Red(1) / Green(1) LED',
-    qty: 2,
-    zone: '전면 이마 최적 가시 베젤 (외피 단일 개구부)',
-    weightG: 3,
-    powerMw: 60,
-    mcuPins: 'Arduino D11(적색, 220Ω), D12(녹색, 150Ω)',
+    zone: '전면 이마 최적 가시 베젤 (단일 개구부)',
+    weightG: 2,
+    powerMw: 30,
+    mcuPins: 'Arduino D11 (적색, 220Ω) · D12 녹색 제거됨',
     photoPath: '/assets/aistudio/IMG_6101_9dd7dd89.png',
     engineeringNote:
-      '전방 180° 접근 시야 최적 위치(전면 이마 상단)에 적·녹 각 1개만 최소 배치해 측면 배선과 외피 타공을 없애고 소비전력을 67% 절감했습니다.',
+      '기존 녹색 상태 LED(D12)를 제거해 경보 직관성과 소비전력을 최적화하고, 위험·열사병·충격 시에만 적색 LED(D11)를 점멸합니다.',
   },
   {
     id: 'arduino-uno',
-    calloutNo: 7,
+    calloutNo: 6,
     nameKo: '헬멧 센서 제어기 (Arduino Uno R3)',
     model: 'Uno R3 CH340 + 절연 탈부착 하우징',
     qty: 1,
     zone: '후면 하단 절연 클립 포드 (CoG 균형)',
     weightG: 52,
     powerMw: 225,
-    mcuPins: 'UART TX(D1)/RX(D0) → ATmega128 유선 하네스',
+    mcuPins: 'UART TX(D1) → ATmega128 PE0(RXD0) + 공통 GND',
     photoPath: '/assets/aistudio/IMG_6101_9dd7dd89.png',
     engineeringNote:
-      '무게중심(CoG) 전후 균형을 위해 후면 하단 탈부착 배치. 칼만 필터 + 낙하 속도 판별 수행.',
+      '무게중심(CoG) 전후 균형을 위해 후면 하단 탈부착 배치. 내부 온습도×10배 정수 패킷(@temp,hum,imp,valid)을 100ms 주기로 전송합니다.',
   },
   {
     id: 'atmega128-station',
-    calloutNo: 8,
+    calloutNo: 7,
     nameKo: '중앙 관제센터 보드 (ATmega128)',
-    model: 'TPK-128V2.4 (16×2 LCD + 녹색 LED 8개 + 7-Seg)',
+    model: 'TPK-128V2.4 (16×2 LCD + 녹색 LED 8개 + 7-Seg + 부저)',
     qty: 1,
     zone: '중앙 관제 스테이션 (유선 UART 연결)',
-    weightG: 0, // External station, not on helmet
-    powerMw: 0, // Powered separately at station
-    mcuPins: 'PE0/PE1(UART0), PA0~PA7(Y0~Y7 LED), PORTC(LCD)',
+    weightG: 0,
+    powerMw: 0,
+    mcuPins: 'PE0(RXD0), PF1(외부DHT), PF2(적색LED), PA/PC(LCD), PD0~7(LED), PB/PG(FND), PE3(부저)',
     photoPath: '/assets/aistudio/IMG_7178_adceb581.jpeg',
     engineeringNote:
-      '블루투스 모뎀 없이 유선 4심 하네스(TX/RX/GND/5V)로 헬멧 상태 수신. 8인 작업자 녹색 LED + LCD WARNING 출력.',
+      '포트 충돌을 분리한 TPK-128V2.4 결선. 14.7456MHz(UBRR0=95, 0.0% 오차) UART0 수신 + 512B PROGMEM 16×16 체감온도 비교 경보를 수행합니다.',
   },
   {
     id: 'dht11',
-    calloutNo: 9,
-    nameKo: '헬멧 내부 두부 온습도 센서 (열사병 감지)',
-    model: 'DHT11 모듈 (안전모 내부 서스펜션 장착)',
+    calloutNo: 8,
+    nameKo: '헬멧 내부 온습도 센서 (DHT22 기본 / DHT11 호환)',
+    model: 'DHT22 / DHT11 (안전모 내부 장착 · A0)',
     qty: 1,
     zone: '헬멧 안쪽 이마-두정부 통기 공간 (폴리곤 케이스 내부)',
     weightG: 4,
     powerMw: 12,
-    mcuPins: 'Arduino A0 (DATA, 10kΩ 풀업)',
+    mcuPins: 'Arduino A0 (DATA, 10kΩ 풀업 저항)',
     photoPath: '/assets/aistudio/IMG_7182_47a9951c.jpeg',
     optionalKey: 'dht11',
     engineeringNote:
-      '작업자 머리 위 헬멧 내부 공기층(직접 땀 접촉 회피 · 열기 대류 집중부)에 배치해 온열질환·내부 습도를 감지하며 초음파 음속 보정에 활용.',
+      '헬멧 내부 체감온도(HI_in) 측정 및 음속 c(T) 보정 담당. 펌웨어 상단 DHT_SENSOR_TYPE 매크로로 DHT22↔DHT11을 1줄 전환합니다.',
+  },
+  {
+    id: 'dht-external',
+    calloutNo: 9,
+    nameKo: '관제 보드 외부 기준 온습도 센서 (DHT22/11)',
+    model: 'DHT22 / DHT11 (TPK-128V2.4 외부 기준)',
+    qty: 1,
+    zone: '중앙 관제 보드 외기 노출 위치 (J14 PF1)',
+    weightG: 0,
+    powerMw: 0,
+    mcuPins: 'ATmega128 PF1 (J14, Timer3 펄스 해석, 10kΩ 풀업)',
+    photoPath: '/assets/aistudio/IMG_7182_47a9951c.jpeg',
+    engineeringNote:
+      '외부 기준 체감온도(HI_out)를 측정해 HI_in ≥ HI_out + 3.0°C 열축적 경보 기준선을 산출합니다.',
   },
   {
     id: 'mq2-gas',
@@ -259,7 +271,7 @@ export const BOM_PARTS: BomPartItem[] = [
     photoPath: '/assets/aistudio/IMG_7179_0b481191.jpeg',
     optionalKey: 'ky037',
     engineeringNote:
-      '건설현장 85dBA 초과 소음 감지 시 LED 고속 점멸 가중 및 관리자 경보 보조.',
+      '건설현장 85dBA 초과 소음 감지 시 적색 LED 고속 점멸 가중 및 관리자 경보 보조.',
   },
 ];
 
@@ -343,9 +355,9 @@ export function detectFallingObject(samples: UltrasonicSample[]): FallingObjectA
 export function evaluateSystemWeightAndCoG(config: ModularConfig): WeightAndCoGMetrics {
   const baseHelmetG = 410;
   const clipBracketG = 28; // Non-destructive insulated ABS clip frame
-  // Core helmet-mounted electronics:
-  // HC-SR04 #1 (9g) + Buzzer (6g) + 5x Tact switches (15g) + HC-SR04 #2 (9g) + 6x LEDs (8g) + Arduino Uno (52g) = 99g
-  const coreElectronicsG = 99;
+  // Core helmet-mounted electronics (Rear HC-SR04 #2 9g & Green LED 1g removed):
+  // HC-SR04 #1 (9g) + Buzzer (6g) + 5x Tact switches (15g) + Red LED & PCB (7g) + Arduino Uno (52g) = 89g
+  const coreElectronicsG = 89;
   const optionalG =
     (config.includeDht11 ? 4 : 0) +
     (config.includeMq2 ? 14 : 0) +
@@ -355,14 +367,14 @@ export function evaluateSystemWeightAndCoG(config: ModularConfig): WeightAndCoGM
   const totalG = baseHelmetG + addonModuleG;
 
   // Longitudinal moment calculation (mm from crown center; + front, - rear):
-  // Front LEDs + N-switch: 12g at +115mm
+  // Front Red LED + N-switch: 11g at +115mm
   // Crown pod (HC-SR04 #1 + buzzer + Top switch + saddle): 30g at 0mm
-  // Rear Arduino pod + HC-SR04 #2 + S-switch + clip: 75g at -98mm
+  // Rear Arduino pod + S-switch + clip (HC-SR04 #2 removed): 66g at -98mm
   // Side switches & rails: 10g at 0mm
-  // Optional: MQ-2 (+110mm), DHT11 (-55mm), KY-037 (0mm)
+  // Optional: MQ-2 (+110mm), DHT22/11 (-55mm), KY-037 (0mm)
   const weightedMomentMm =
-    12 * 115 +
-    75 * -98 +
+    11 * 115 +
+    66 * -98 +
     (config.includeMq2 ? 14 * 110 : 0) +
     (config.includeDht11 ? 4 * -55 : 0);
 
@@ -391,9 +403,9 @@ export function evaluateSystemWeightAndCoG(config: ModularConfig): WeightAndCoGM
  * (85% boost converter efficiency -> 7.8625 Wh usable).
  */
 export function computePowerBudget(config: ModularConfig): PowerBudgetMetrics {
-  // Base 5V components (active duty average):
-  // Arduino Uno (225mW) + 2x HC-SR04 TDM avg (90mW) + 3 active LEDs avg (90mW) + Buzzer standby/avg (25mW) + Switches (2mW) = 432mW
-  let totalPowerMw = 432;
+  // Base 5V components (Rear HC-SR04 #2 45mW & Green LED 30mW removed):
+  // Arduino Uno (225mW) + HC-SR04 #1 avg (45mW) + Single Red LED avg (30mW) + Buzzer avg (25mW) + Switches (2mW) + Ext DHT (30mW headroom) = 357mW
+  let totalPowerMw = 357;
   if (config.includeDht11) totalPowerMw += 12;
   if (config.includeMq2) totalPowerMw += 800; // Ceramic MOS heater bottleneck from engineering paper
   if (config.includeKy037) totalPowerMw += 20;
@@ -523,36 +535,70 @@ export function evaluateHazardState(inputs: HazardInputs): HazardOutput {
     };
   }
 
-  // Priority 4: Rear HC-SR04 #2 close obstacle warning (< 80 cm)
-  if (inputs.rearObstacleCm > 0 && inputs.rearObstacleCm < 80) {
-    const dist = Math.round(inputs.rearObstacleCm);
-    return {
-      severity: 'WARNING',
-      lcdLine1: fitLcd16('CAUTION: REAR OB'),
-      lcdLine2: fitLcd16(`W1 DIST ${dist} cm`),
-      sevenSegText: formatFourDigit(dist),
-      workerGreenLeds,
-      workerFaultIndex: 0,
-      helmetRedHz: 1.0, // IEC 60073 slow warning flash
-      helmetGreenOn: true,
-      buzzerMode: 'INTERMITTENT',
-      alertTitleKo: '후방 근접 장애물 주의',
-      alertDetailKo: `후면 초음파 #2 감지 거리 ${dist}cm (80cm 미만 주의 경보)`,
-    };
+  // Priority 4: Dual-DHT 16x16 Heat Index Accumulation (HI_in >= HI_out + threshold) or headTemp >= 36C
+  if (inputs.includeDht11) {
+    const tempOutC = inputs.ambientTempC ?? 30;
+    const humOutPct = inputs.ambientHumidityPct ?? 60;
+    const tempInC = inputs.headTempC ?? tempOutC;
+    const humInPct = inputs.headHumidityPct ?? 60;
+    const diffTh = inputs.heatThresholdDiffC ?? 3.0;
+
+    const heatEval = evaluateDualHeatIndexAlarm({
+      tempOutC,
+      humOutPct,
+      tempInC,
+      humInPct,
+      thresholdDiffC: diffTh,
+      strictTableRange: false,
+    });
+
+    if (heatEval.alarmOn && (heatEval.reason === 'HEAT_DIFF' || heatEval.reason === 'HEAT_ABSOLUTE')) {
+      return {
+        severity: 'WARNING',
+        lcdLine1: fitLcd16(`W1:HEAT HI${heatEval.heatIndexInC.toFixed(1)}C`),
+        lcdLine2: fitLcd16(`OUT${heatEval.heatIndexOutC.toFixed(1)} +${diffTh.toFixed(1)}C`),
+        sevenSegText: formatFourDigit(heatEval.heatIndexIn10),
+        workerGreenLeds,
+        workerFaultIndex: 0,
+        helmetRedHz: 1.0,
+        helmetGreenOn: false,
+        buzzerMode: 'INTERMITTENT',
+        alertTitleKo: '헬멧 내·외부 체감온도 차 열 축적 경보',
+        alertDetailKo: `내부 HI ${heatEval.heatIndexInC.toFixed(1)}°C ≥ 외부 HI ${heatEval.heatIndexOutC.toFixed(1)}°C + ${diffTh.toFixed(1)}°C (${heatEval.uartPacket})`,
+      };
+    }
+
+    if (typeof inputs.headTempC === 'number' && inputs.headTempC >= 36) {
+      const tempFormatted = inputs.headTempC.toFixed(1);
+      return {
+        severity: 'WARNING',
+        lcdLine1: fitLcd16('CAUTION: HEAT!  '),
+        lcdLine2: fitLcd16(`W1 HEAD ${tempFormatted}C`),
+        sevenSegText: formatFourDigit(Math.round(inputs.headTempC * 10)),
+        workerGreenLeds,
+        workerFaultIndex: 0,
+        helmetRedHz: 1.0,
+        helmetGreenOn: false,
+        buzzerMode: 'INTERMITTENT',
+        alertTitleKo: '헬멧 내부 두부 고온 주의 (DHT)',
+        alertDetailKo: `두부 온도 ${tempFormatted}°C (36.0°C 이상 열사병 주의 — 그늘 휴식 권장)`,
+      };
+    }
   }
 
-  // Safe nominal state
+  // Safe nominal state (helmetGreenOn is false because front Green LED D12 was removed)
+  const displayTemp10 = Math.round((inputs.headTempC ?? inputs.ambientTempC ?? 28.5) * 10);
   return {
     severity: 'SAFE',
     lcdLine1: fitLcd16(`SAFE: ${workerCount} WORKERS`),
     lcdLine2: fitLcd16('ALL SENSORS OK  '),
-    sevenSegText: formatFourDigit(inputs.rearObstacleCm),
+    sevenSegText: formatFourDigit(displayTemp10),
     workerGreenLeds,
     workerFaultIndex: null,
     helmetRedHz: 0,
-    helmetGreenOn: true,
+    helmetGreenOn: false,
     buzzerMode: 'OFF',
-    alertTitleKo: '스마트 안전모 정상 감지 중',
-    alertDetailKo: '양방향 녹색 LED 점등 · 상단/후면 초음파 65ms 시분할 감지 정상',
+    alertTitleKo: '스마트 안전모 정상 감시 중',
+    alertDetailKo: '전면 적색 LED 소등 · 상단 낙하물 초음파 + 내·외부 DHT 체감온도 감시 정상',
   };
 }

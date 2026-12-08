@@ -34,7 +34,7 @@ interface ManualStep {
 
 function buildSteps(modularConfig: ModularConfig): ManualStep[] {
   const optList = [
-    modularConfig.includeDht11 ? 'DHT11(A0)' : null,
+    modularConfig.includeDht11 ? 'DHT22/11(A0)' : null,
     modularConfig.includeMq2 ? 'MQ-2(A1)' : null,
     modularConfig.includeKy037 ? 'KY-037(A2)' : null,
   ].filter(Boolean);
@@ -71,19 +71,18 @@ function buildSteps(modularConfig: ModularConfig): ManualStep[] {
     },
     {
       stepNo: 3,
-      titleKo: '후면 아두이노 Uno R3 · 5V 배터리 · 후방 초음파 적층',
-      subtitleEn: 'MOUNT REAR ARDUINO UNO R3, BATTERY & HC-SR04 #2',
-      durationMin: '8분',
+      titleKo: '후면 아두이노 Uno R3 · 5V 배터리 적층',
+      subtitleEn: 'MOUNT REAR ARDUINO UNO R3 & 5V BATTERY PACK',
+      durationMin: '6분',
       parts: [
         { qty: '1×', name: 'Arduino Uno R3', sub: 'CH340 보드', color: '#0e7490' },
         { qty: '1×', name: '5V 2500mAh 배터리', sub: 'TP4056+MT3608', color: '#f59e0b' },
-        { qty: '1×', name: 'HC-SR04 #2 (후방)', sub: '사각지대 감지', color: '#2563eb' },
       ],
       actionKo:
-        '무게중심 균형을 위해 후면 하단 브라켓에 ① 5V 배터리 → ② Arduino Uno R3 → ③ 후방 초음파(#2) 순서로 적층 고정하세요.',
+        '무게중심 균형을 위해 후면 하단 브라켓에 ① 5V 배터리 → ② Arduino Uno R3 순서로 적층 고정하세요. (후방 초음파 #2는 제거되었습니다)',
       tipKo:
         'Uno R3의 USB-B 포트가 아래쪽을 향하게 장착하면, 케이스를 씌운 뒤에도 PC 케이블을 바로 꽂아 코드를 수정할 수 있습니다.',
-      pinSummary: 'HC-SR04 #2 → TRIG: D4 / ECHO: D5',
+      pinSummary: 'UART TX(D1) → ATmega128 PE0(RXD0) · D4/D5 미사용',
     },
     {
       stepNo: 4,
@@ -119,40 +118,39 @@ function buildSteps(modularConfig: ModularConfig): ManualStep[] {
     },
     {
       stepNo: 6,
-      titleKo: '양방향 경고 LED(적색 3 + 녹색 3) 및 저항 장착',
-      subtitleEn: 'MOUNT BIDIRECTIONAL RED/GREEN LED PAIRS',
-      durationMin: '7분',
+      titleKo: '전면 단일 적색 경고 LED(D11) 및 220Ω 저항 장착',
+      subtitleEn: 'MOUNT FRONT SINGLE RED WARNING LED & 220Ω RESISTOR',
+      durationMin: '5분',
       parts: [
-        { qty: '3×', name: '적색 5mm LED + 220Ω', sub: '위험 2.5Hz 점멸', color: '#dc2626' },
-        { qty: '3×', name: '녹색 5mm LED + 150Ω', sub: '정상 상태 점등', color: '#16a34a' },
-        { qty: '3×', name: 'LED 클립 홀더', sub: '전면 챙 · 좌/우 림', color: '#475569' },
+        { qty: '1×', name: '적색 5mm LED + 220Ω', sub: '위험 시 점멸', color: '#dc2626' },
+        { qty: '1×', name: '전면 이마 LED 홀더', sub: '전면 중앙 베젤', color: '#475569' },
       ],
       actionKo:
-        '전면 챙과 좌·우 측면 3곳에 적색 LED와 녹색 LED를 한 쌍씩 꽂고, 긴 다리(+)마다 직렬 저항(적 220Ω / 녹 150Ω)을 연결하세요.',
+        '기존 녹색 LED(D12)를 제거하고 전면 이마 중앙 홀더에 적색 5mm LED 1개만 장착한 뒤, 긴 다리(+)에 220Ω 직렬 저항을 연결하세요.',
       tipKo:
-        'LED 긴 다리가 (+, 애노드), 짧은 다리가 (-, GND)입니다. 저항 없이 바로 5V를 연결하면 LED가 탈 수 있으니 반드시 저항을 직렬 연결하세요.',
-      pinSummary: '적색 ×3 → D11 (220Ω)  |  녹색 ×3 → D12 (150Ω)',
+        'LED 긴 다리가 (+, 애노드), 짧은 다리가 (-, GND)입니다. 저항 없이 바로 5V를 연결하면 LED가 탈 수 있으니 반드시 220Ω 저항을 직렬 연결하세요.',
+      pinSummary: '적색 ×1 → D11 (220Ω)  |  D12 녹색 LED 제거됨',
     },
     {
       stepNo: 7,
-      titleKo: '5색 점퍼 하네스 결선 & 전원·센서 동작 테스트',
-      subtitleEn: 'ROUTE 5-COLOR DUPONT WIRES & PRE-COVER POWER TEST',
+      titleKo: '5색 점퍼 · 내/외부 DHT 연결 & 동작 테스트',
+      subtitleEn: 'ROUTE DUPONT WIRES & PRE-COVER POWER TEST',
       durationMin: '10분',
       parts: [
         { qty: '1×', name: '5색 점퍼선 묶음', sub: '적·흑·황·청·녹', color: '#eab308' },
         {
           qty: `${Math.max(1, optList.length)}×`,
-          name: '확장 센서 (선택)',
-          sub: optList.length > 0 ? optList.join(' · ') : 'DHT11/MQ-2/KY-037',
+          name: '확장 · 온습도 센서',
+          sub: optList.length > 0 ? optList.join(' · ') : 'DHT22/11(A0/PF1)',
           color: '#059669',
         },
         { qty: '6×', name: '절연 케이블 타이', sub: '아치·림 고정용', color: '#64748b' },
       ],
       actionKo:
-        '점퍼 케이블을 아치 홈과 좌우 림을 따라 후면 Uno R3 핀 헤더에 색깔별로 꽂은 뒤, 전원을 켜서 녹색 LED 점등과 낙하물·충격 경보를 테스트하세요.',
+        '점퍼 케이블을 아치 홈과 림을 따라 후면 Uno R3 핀 헤더(상단 초음파 D2/D3, 택트 D6~D10, 적색 LED D11, 내부 DHT A0)에 꽂고, ATmega128(PE0 RX/PF1 외부DHT)와 연결해 테스트하세요.',
       tipKo:
-        '마감 케이스를 덮기 전에 꼭 테스트하세요! ① 전원 ON → 녹색 LED 점등 ② 정수리 위로 손 빠르게 내리기 → 적색 LED 점멸 + 부저 울림 확인.',
-      pinSummary: '적(+5V) · 흑(GND) · 황(TRIG/부저) · 청(ECHO/택트) · 녹(LED/A0)',
+        '마감 케이스를 덮기 전에 꼭 테스트하세요! ① 상단 HC-SR04 #1 손 낙하 → 적색 LED 점멸+부저 ② 내부 DHT 가열(+3℃) → 관제 보드 경보 확인.',
+      pinSummary: '적(+5V/LED) · 흑(GND) · 황(TRIG D2/부저 D13) · 청(ECHO D3/택트 D6~10) · 녹(DHT A0)',
     },
     {
       stepNo: 8,
@@ -272,7 +270,7 @@ function StepIllustrationSvg({
     </g>
   );
 
-  // Reusable Rear Arduino Uno R3 + Battery + HC-SR04 #2 Stack (mounted from Step 3 onward)
+  // Reusable Rear Arduino Uno R3 + Battery Stack (Rear HC-SR04 #2 removed)
   const renderRearPod = (exploded = false) => {
     const dx = exploded ? 36 : 0;
     return (
@@ -292,12 +290,6 @@ function StepIllustrationSvg({
           <rect x="612" y="254" width="6" height="80" fill="#0f172a" />
           {/* USB-B port facing down */}
           <rect x="598" y="344" width="16" height="14" rx="2" fill="#cbd5e1" stroke="#0f172a" strokeWidth="1.8" />
-        </g>
-        {/* Rear HC-SR04 #2 */}
-        <g transform={`translate(${dx * 1.65}, 0)`}>
-          <rect x="626" y="266" width="14" height="52" rx="2" fill="#2563eb" stroke="#0f172a" strokeWidth="2" />
-          <rect x="640" y="272" width="14" height="16" rx="2" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1.8" />
-          <rect x="640" y="296" width="14" height="16" rx="2" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1.8" />
         </g>
       </g>
     );
@@ -348,25 +340,11 @@ function StepIllustrationSvg({
     </g>
   );
 
-  // Reusable Red/Green LEDs (mounted from Step 6 onward)
+  // Reusable Single Front Red Warning LED (D11 · Green LED removed)
   const renderLeds = (glowing = false) => (
     <g>
-      {[
-        { x: 222, y: 330 },
-        { x: 320, y: 344 },
-        { x: 472, y: 350 },
-      ].map((pt, i) => (
-        <g key={`led-${i}`}>
-          <circle cx={pt.x} cy={pt.y} r="6.5" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.5" />
-          <circle cx={pt.x + 16} cy={pt.y + 3} r="6.5" fill="#22c55e" stroke="#14532d" strokeWidth="1.5" />
-          {glowing && (
-            <>
-              <circle cx={pt.x} cy={pt.y} r="12" fill="#ef4444" fillOpacity="0.24" />
-              <circle cx={pt.x + 16} cy={pt.y + 3} r="12" fill="#22c55e" fillOpacity="0.28" />
-            </>
-          )}
-        </g>
-      ))}
+      <circle cx="222" cy="330" r="7" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.5" />
+      {glowing && <circle cx="222" cy="330" r="14" fill="#ef4444" fillOpacity="0.28" />}
     </g>
   );
 
@@ -528,7 +506,7 @@ function StepIllustrationSvg({
           {renderClipFrame(false)}
           {renderRearPod(true)}
           {/* Horizontal Stacking Arrows */}
-          {renderLegoArrow(776, 294, 718, 294, '3단 적층')}
+          {renderLegoArrow(746, 294, 678, 294, '2단 적층')}
           {/* Layered Callout Labels */}
           <g fontFamily="Plus Jakarta Sans, Noto Sans KR, sans-serif" fontSize="11.5" fontWeight="700">
             <line x1="588" y1="252" x2="588" y2="188" stroke="#b45309" strokeWidth="1.8" />
@@ -537,11 +515,8 @@ function StepIllustrationSvg({
             <line x1="642" y1="244" x2="642" y2="212" stroke="#0e7490" strokeWidth="1.8" />
             <text x="642" y="202" fill="#0c4a6e" textAnchor="middle">② Uno R3</text>
 
-            <line x1="692" y1="262" x2="722" y2="228" stroke="#1d4ed8" strokeWidth="1.8" />
-            <text x="722" y="218" fill="#1e3a8a" textAnchor="middle">③ HC-SR04 #2</text>
-
             <text x="642" y="384" fill="#0f172a" textAnchor="middle" fontFamily="JetBrains Mono, monospace">
-              ▲ USB-B 포트 아래 방향!
+              ▲ USB-B 아래 · 후방 초음파 #2 제거됨
             </text>
           </g>
         </g>
@@ -607,19 +582,15 @@ function StepIllustrationSvg({
           {renderTactSwitches(false)}
           {renderLeds(true)}
           {renderLegoArrow(170, 296, 214, 322)}
-          {renderLegoArrow(320, 412, 320, 366)}
           {/* Polarity & Resistor Reminder Box */}
           <g transform="translate(556, 36)">
-            <rect x="0" y="0" width="232" height="132" rx="8" fill="#ffffff" stroke="#16a34a" strokeWidth="2" />
-            <text x="16" y="24" fill="#0f172a" fontSize="12" fontWeight="800">LED 극성 &amp; 직렬 저항 체크</text>
+            <rect x="0" y="0" width="232" height="120" rx="8" fill="#ffffff" stroke="#dc2626" strokeWidth="2" />
+            <text x="16" y="24" fill="#0f172a" fontSize="12" fontWeight="800">단일 적색 LED &amp; 저항 체크</text>
             {/* Red LED Diagram */}
             <circle cx="30" cy="56" r="8" fill="#dc2626" />
-            <text x="48" y="54" fill="#b91c1c" fontSize="11.5" fontWeight="800">적색 ×3 → 220Ω → D11</text>
-            <text x="48" y="70" fill="#64748b" fontSize="10">긴 다리(+)에 저항 직렬 연결</text>
-            {/* Green LED Diagram */}
-            <circle cx="30" cy="100" r="8" fill="#16a34a" />
-            <text x="48" y="98" fill="#15803d" fontSize="11.5" fontWeight="800">녹색 ×3 → 150Ω → D12</text>
-            <text x="48" y="114" fill="#64748b" fontSize="10">짧은 다리(-)는 공통 GND</text>
+            <text x="48" y="54" fill="#b91c1c" fontSize="11.5" fontWeight="800">적색 ×1 → 220Ω → D11</text>
+            <text x="48" y="70" fill="#64748b" fontSize="10">긴 다리(+)에 220Ω, 짧은 다리(-) GND</text>
+            <text x="16" y="100" fill="#475569" fontSize="10.5" fontWeight="700">✓ 녹색 LED(D12 · 150Ω) 제거 완료</text>
           </g>
         </g>
       )}
@@ -638,11 +609,11 @@ function StepIllustrationSvg({
             <rect x="0" y="0" width="222" height="154" rx="8" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
             <text x="16" y="24" fill="#0f172a" fontSize="12" fontWeight="800">5색 점퍼 케이블 정리 &amp; 테스트</text>
             {[
-              { y: 48, c: '#dc2626', t: '적색: +5V 전원 / 적색 LED' },
-              { y: 70, c: '#1e293b', t: '흑색: 공통 GND (스타 접지)' },
-              { y: 92, c: '#ca8a04', t: '황색: TRIG(D2,D4) / 부저(D13)' },
-              { y: 114, c: '#2563eb', t: '청색: ECHO(D3,D5) / 택트(D6~10)' },
-              { y: 136, c: '#16a34a', t: '녹색: 녹색 LED(D12) / DHT11(A0)' },
+              { y: 48, c: '#dc2626', t: '적색: +5V 전원 / 적색 LED(D11)' },
+              { y: 70, c: '#1e293b', t: '흑색: 공통 GND (Uno↔128 연결)' },
+              { y: 92, c: '#ca8a04', t: '황색: TRIG(D2) / 부저(D13)' },
+              { y: 114, c: '#2563eb', t: '청색: ECHO(D3) / 택트(D6~10)' },
+              { y: 136, c: '#16a34a', t: '녹색: 내부 DHT22/11 DATA(A0)' },
             ].map((w) => (
               <g key={w.t}>
                 <line x1="16" y1={w.y - 3} x2="36" y2={w.y - 3} stroke={w.c} strokeWidth="4" strokeLinecap="round" />
@@ -652,10 +623,10 @@ function StepIllustrationSvg({
           </g>
           {/* Power-on OK Check Callout */}
           <g transform="translate(36, 128)">
-            <rect x="0" y="0" width="174" height="84" rx="8" fill="#ecfdf5" stroke="#16a34a" strokeWidth="2" />
+            <rect x="0" y="0" width="186" height="84" rx="8" fill="#ecfdf5" stroke="#16a34a" strokeWidth="2" />
             <text x="14" y="24" fill="#166534" fontSize="12" fontWeight="800">✓ 덮개 전 작동 확인</text>
-            <text x="14" y="45" fill="#15803d" fontSize="10.5">1. 스위치 ON → 녹색 LED</text>
-            <text x="14" y="64" fill="#15803d" fontSize="10.5">2. 상단 손 낙하 → 부저 경보</text>
+            <text x="14" y="45" fill="#15803d" fontSize="10.5">1. 상단 손 낙하 → 적LED+부저</text>
+            <text x="14" y="64" fill="#15803d" fontSize="10.5">2. 내부 DHT +3℃ → 열사병 경보</text>
           </g>
         </g>
       )}

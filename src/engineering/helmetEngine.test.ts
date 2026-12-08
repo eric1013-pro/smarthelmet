@@ -53,7 +53,6 @@ test('evaluateSystemWeightAndCoG meets KCs 150g modular add-on target in core co
     includeMq2: false,
     includeKy037: false,
     ambientTempC: 20,
-    rearObstacleCm: 185,
     gasPpm: 40,
   });
   assert.equal(core.kcsWeightCompliant, true);
@@ -64,10 +63,10 @@ test('evaluateSystemWeightAndCoG meets KCs 150g modular add-on target in core co
     includeMq2: true,
     includeKy037: true,
     ambientTempC: 20,
-    rearObstacleCm: 185,
     gasPpm: 40,
   });
-  assert.equal(fullLoaded.addonModuleG, 150);
+  // Clip (28g) + Core w/o rear ultrasonic & green LED (89g) + DHT(4g) + MQ-2(14g) + KY-037(5g) = 140g
+  assert.equal(fullLoaded.addonModuleG, 140);
   assert.equal(fullLoaded.kcsWeightCompliant, true);
 });
 
@@ -77,7 +76,6 @@ test('computePowerBudget accurately captures MQ-2 ceramic heater bottleneck', ()
     includeMq2: false,
     includeKy037: false,
     ambientTempC: 20,
-    rearObstacleCm: 185,
     gasPpm: 40,
   });
   const withMq2 = computePowerBudget({
@@ -85,22 +83,20 @@ test('computePowerBudget accurately captures MQ-2 ceramic heater bottleneck', ()
     includeMq2: true,
     includeKy037: false,
     ambientTempC: 20,
-    rearObstacleCm: 185,
     gasPpm: 40,
   });
   assert.equal(withoutMq2.exceedsShift8h, true);
-  assert.ok(withoutMq2.batteryHours > 15);
+  assert.ok(withoutMq2.batteryHours > 18);
   assert.equal(withMq2.exceedsShift8h, false);
-  assert.ok(withMq2.batteryHours < 7);
+  assert.ok(withMq2.batteryHours < 8);
 });
 
-test('evaluateHazardState formats strict 16x2 LCD output and 8 green worker LEDs', () => {
+test('evaluateHazardState formats strict 16x2 LCD output, keeps green LED removed, and triggers dual-DHT Heat Index alarm', () => {
   const safe = evaluateHazardState({
     fallingDetected: false,
     fallingDistanceCm: 300,
     fallingSpeedCmPerSec: 0,
     impactDirection: 'NONE',
-    rearObstacleCm: 185,
     gasPpm: 45,
     includeMq2: false,
     activeWorkerCount: 8,
@@ -110,13 +106,13 @@ test('evaluateHazardState formats strict 16x2 LCD output and 8 green worker LEDs
   assert.equal(safe.lcdLine2.length, 16);
   assert.equal(safe.workerGreenLeds.filter(Boolean).length, 8);
   assert.equal(safe.helmetRedHz, 0);
+  assert.equal(safe.helmetGreenOn, false);
 
   const fall = evaluateHazardState({
     fallingDetected: true,
     fallingDistanceCm: 75,
     fallingSpeedCmPerSec: 380,
     impactDirection: 'NONE',
-    rearObstacleCm: 185,
     gasPpm: 45,
     includeMq2: false,
     activeWorkerCount: 8,
@@ -126,13 +122,13 @@ test('evaluateHazardState formats strict 16x2 LCD output and 8 green worker LEDs
   assert.equal(fall.workerGreenLeds[0], false);
   assert.equal(fall.workerGreenLeds.filter(Boolean).length, 7);
   assert.equal(fall.helmetRedHz, 2.5);
+  assert.equal(fall.helmetGreenOn, false);
 
   const impact = evaluateHazardState({
     fallingDetected: false,
     fallingDistanceCm: 300,
     fallingSpeedCmPerSec: 0,
     impactDirection: 'EAST',
-    rearObstacleCm: 185,
     gasPpm: 45,
     includeMq2: false,
     activeWorkerCount: 8,
@@ -140,6 +136,26 @@ test('evaluateHazardState formats strict 16x2 LCD output and 8 green worker LEDs
   assert.equal(impact.severity, 'CRITICAL');
   assert.equal(impact.lcdLine1.trim(), 'ALERT: HIT E-RGT');
   assert.equal(impact.buzzerMode, 'RAPID');
+
+  const heatDiff = evaluateHazardState({
+    fallingDetected: false,
+    fallingDistanceCm: 300,
+    fallingSpeedCmPerSec: 0,
+    impactDirection: 'NONE',
+    gasPpm: 45,
+    includeMq2: false,
+    activeWorkerCount: 8,
+    includeDht11: true,
+    ambientTempC: 30,
+    ambientHumidityPct: 60,
+    headTempC: 33,
+    headHumidityPct: 60,
+    heatThresholdDiffC: 3.0,
+  });
+  assert.equal(heatDiff.severity, 'WARNING');
+  assert.equal(heatDiff.helmetRedHz, 1.0);
+  assert.equal(heatDiff.helmetGreenOn, false);
+  assert.equal(heatDiff.sevenSegText, '0335');
 });
 
 test('getCoupledTactileSwitches couples neighbor switches under inter-shell polygon deflection', () => {

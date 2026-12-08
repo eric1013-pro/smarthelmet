@@ -30,10 +30,8 @@ export interface SmartHelmetRig {
   cadEdgeLines: THREE.LineSegments[];
   shellMaterials: THREE.Material[];
   ultrasonicConeTop: THREE.Mesh;
-  ultrasonicConeRear: THREE.Mesh;
   fallingObjectMesh: THREE.Group;
   redLedMaterials: THREE.MeshStandardMaterial[];
-  greenLedMaterials: THREE.MeshStandardMaterial[];
   buzzerRingMat: THREE.MeshStandardMaterial;
   sonarWaveMesh: THREE.Mesh;
   sonarWaveMat: THREE.MeshBasicMaterial;
@@ -271,51 +269,36 @@ function createFrontLedPcbTexture(): THREE.CanvasTexture {
   ctx.lineWidth = 2;
   ctx.strokeRect(6, 6, 244, 116);
 
-  // Copper PCB traces (D11 -> R1 -> RED LED, D12 -> R2 -> GREEN LED, common GND)
+  // Copper PCB trace (D11 -> R1 220Ω -> RED LED -> common GND; Green D12 removed)
   ctx.strokeStyle = '#eab308';
   ctx.lineWidth = 3.5;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  // D11 red signal path
+  // D11 red signal path (center-left up to centered LED)
   ctx.beginPath();
-  ctx.moveTo(108, 110);
-  ctx.lineTo(108, 92);
-  ctx.lineTo(66, 92);
-  ctx.lineTo(66, 60);
-  ctx.lineTo(44, 60);
+  ctx.moveTo(106, 110);
+  ctx.lineTo(106, 84);
+  ctx.lineTo(106, 56);
+  ctx.lineTo(114, 56);
   ctx.stroke();
 
-  // D12 green signal path
-  ctx.beginPath();
-  ctx.moveTo(148, 110);
-  ctx.lineTo(148, 92);
-  ctx.lineTo(190, 92);
-  ctx.lineTo(190, 60);
-  ctx.lineTo(212, 60);
-  ctx.stroke();
-
-  // Common GND bus
+  // GND path
   ctx.strokeStyle = '#94a3b8';
   ctx.lineWidth = 3.5;
   ctx.beginPath();
-  ctx.moveTo(128, 110);
-  ctx.lineTo(128, 32);
-  ctx.moveTo(44, 32);
-  ctx.lineTo(212, 32);
+  ctx.moveTo(150, 110);
+  ctx.lineTo(150, 34);
+  ctx.lineTo(138, 34);
   ctx.stroke();
 
   // Gold solder pads
   const pads = [
-    [44, 32],
-    [44, 60],
-    [212, 32],
-    [212, 60],
-    [88, 92],
-    [168, 92],
-    [108, 110],
-    [128, 110],
-    [148, 110],
+    [138, 34],
+    [114, 56],
+    [106, 84],
+    [106, 110],
+    [150, 110],
   ];
   for (const [px, py] of pads) {
     ctx.beginPath();
@@ -332,16 +315,13 @@ function createFrontLedPcbTexture(): THREE.CanvasTexture {
   ctx.fillStyle = '#f8fafc';
   ctx.font = 'bold 12px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('LED-DRV PCB v2', 128, 22);
+  ctx.fillText('LED-DRV PCB v3', 128, 22);
   ctx.font = 'bold 10px monospace';
-  ctx.fillText('R1 220Ω', 84, 80);
-  ctx.fillText('R2 150Ω', 172, 80);
+  ctx.fillText('R1 220Ω (RED)', 128, 76);
   ctx.fillStyle = '#fca5a5';
-  ctx.fillText('D11', 95, 118);
+  ctx.fillText('D11', 106, 122);
   ctx.fillStyle = '#cbd5e1';
-  ctx.fillText('GND', 128, 118);
-  ctx.fillStyle = '#86efac';
-  ctx.fillText('D12', 161, 118);
+  ctx.fillText('GND', 150, 122);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -1534,45 +1514,7 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     rearInnerGroup.add(st);
   }
 
-  // Dual standoff rails extending HC-SR04 #2 rearward so ultrasonic cans protrude outside polygon cover
-  // while Arduino Uno R3 (including USB-B port) & battery stay 100% enclosed inside the rear cavity
-  for (const armX of [-0.18, 0.18]) {
-    const hcRearArm = new THREE.Mesh(
-      track(new THREE.BoxGeometry(0.045, 0.055, 0.28)),
-      accentBracketMat,
-    );
-    hcRearArm.position.set(armX, 0.26, -0.115);
-    rearInnerGroup.add(hcRearArm);
-  }
-
-  const hcRear = buildRealisticHcSr04(
-    meshGrillTex,
-    hcSilkTex,
-    brushedMetalMat,
-    darkHeaderMat,
-    copperPinMat,
-    track,
-  );
-  hcRear.rotation.x = -Math.PI / 2;
-  hcRear.position.set(0, 0.26, -0.245);
-  rearInnerGroup.add(hcRear);
-
-  const rearConeGeo = track(new THREE.ConeGeometry(0.42, 1.15, 24, 1, true));
-  const rearConeMat = track(
-    new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.1,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    }),
-  );
-  const ultrasonicConeRear = new THREE.Mesh(rearConeGeo, rearConeMat);
-  ultrasonicConeRear.rotation.x = Math.PI / 2;
-  ultrasonicConeRear.position.set(0, 0.26, -0.92);
-  rearInnerGroup.add(ultrasonicConeRear);
-
-  // Rear South Tactile Switch seated cleanly inside the inter-shell gap (helmet <-> rear polygon cover)
+  // Rear South Tactile Switch seated cleanly inside the inter-shell gap (Rear HC-SR04 #2 removed)
   const southTactPost = new THREE.Mesh(
     track(new THREE.BoxGeometry(0.14, 0.14, 0.14)),
     accentBracketMat,
@@ -1602,8 +1544,8 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     rearInnerGroup,
     {
       partId: 'rear-pod',
-      labelKo: '후면 제어기 모듈 (Arduino Uno R3 · 2500mAh · HC-SR04 #2)',
-      sublabel: '전후 CoG 균형 배치 · 상부 사각지대 초음파 #2 · 틈새 연동 후면 택트(SW2)',
+      labelKo: '후면 제어기 모듈 (Arduino Uno R3 · 2500mAh · 후면 택트 SW2)',
+      sublabel: '전후 CoG 균형 배치 · UART TX→ATmega128 유선 전송 · 후방 초음파 #2 제거됨',
       category: 'mcu',
     },
     interactables,
@@ -1704,13 +1646,9 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     interactables,
   );
 
-  // --- 2E. FLUSH-MOUNTED FRONT FOREHEAD DUAL-LED MODULE + CIRCUIT PCB & 3D WIRING ---
-  // Mathematically seated flush on the yellow helmet forehead ridge (x=0, y=0.40, z=1.295, pitch -0.25 rad)
-  // with a curved saddle mount, vertical rim-anchor rail clasping the clip-on band, 220Ω/150Ω axial
-  // current-limiting resistors, silkscreened LED-DRV PCB, 3-pin header, and 3 dedicated jumper wires
-  // (D11 Red, GND Black, D12 Green) routed neatly down into the rim harness.
+  // --- 2E. FLUSH-MOUNTED FRONT FOREHEAD SINGLE RED LED MODULE + CIRCUIT PCB & 3D WIRING ---
+  // Green LED (D12) removed per hardware consolidation; only single Red Warning LED (D11 + 220Ω) remains.
   const redLedMaterials: THREE.MeshStandardMaterial[] = [];
-  const greenLedMaterials: THREE.MeshStandardMaterial[] = [];
   const frontLedPcbTex = track(createFrontLedPcbTexture());
   const frontLedPcbMat = track(
     new THREE.MeshStandardMaterial({
@@ -1722,25 +1660,24 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
 
   const ledPodConfigs = [
     {
-      name: '전면 이마 밀착 경고 LED 모듈 (적1·녹1 · 220Ω/150Ω 회로)',
+      name: '전면 이마 단일 적색 경고 LED 모듈 (D11 · 220Ω · 녹색 LED 제거됨)',
       pos: new THREE.Vector3(0, 0.445, 1.272),
       rotX: -0.27,
       rotY: 0,
-      spacingX: 0.145,
+      spacingX: 0.0,
       explode: new THREE.Vector3(0, 0.16, 0.46),
     },
   ];
 
-  const ledDomeGeo = track(new THREE.SphereGeometry(0.044, 16, 12));
-  const ledCylGeo = track(new THREE.CylinderGeometry(0.044, 0.048, 0.068, 16));
-  const ledCollarGeo = track(new THREE.CylinderGeometry(0.056, 0.062, 0.044, 16));
+  const ledDomeGeo = track(new THREE.SphereGeometry(0.046, 16, 12));
+  const ledCylGeo = track(new THREE.CylinderGeometry(0.046, 0.05, 0.07, 16));
+  const ledCollarGeo = track(new THREE.CylinderGeometry(0.06, 0.066, 0.046, 16));
   const resistorGeo = track(new THREE.CylinderGeometry(0.013, 0.013, 0.058, 10));
   const bandRingGeo = track(new THREE.CylinderGeometry(0.014, 0.014, 0.007, 10));
   const leadWireGeo = track(new THREE.CylinderGeometry(0.0038, 0.0038, 0.03, 6));
 
   const bandRedMat = track(new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 }));
   const bandBrownMat = track(new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.45 }));
-  const bandGreenMat = track(new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.4 }));
   const bandGoldMat = track(
     new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.78, roughness: 0.24 }),
   );
@@ -1750,9 +1687,9 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     pod.position.copy(cfg.pos);
     pod.rotation.set(cfg.rotX, cfg.rotY, 0);
 
-    const pcbWidth = cfg.spacingX * 2 + 0.16;
+    const pcbWidth = 0.3;
 
-    // 1) Contoured forehead saddle cradle embedded seamlessly against helmet dome curve (zero gap)
+    // 1) Contoured forehead saddle cradle embedded seamlessly against helmet dome curve
     const saddleCore = new THREE.Mesh(
       track(new THREE.BoxGeometry(pcbWidth + 0.045, 0.165, 0.092)),
       accentBracketMat,
@@ -1781,7 +1718,7 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
       pod.add(screw);
     }
 
-    // 2) Slim curved drop anchor rail tucked cleanly against the forehead behind the front tactile switch
+    // 2) Slim curved drop anchor rail tucked cleanly against the forehead
     const dropRail = new THREE.Mesh(
       track(new THREE.BoxGeometry(0.068, 0.305, 0.026)),
       mattePolymerMat,
@@ -1790,7 +1727,7 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     dropRail.castShadow = true;
     pod.add(dropRail);
 
-    // Lower C-clamp jaw clasping the front clipBand cleanly at world (0, 0.06, 1.385)
+    // Lower C-clamp jaw clasping the front clipBand cleanly
     const rimClamp = new THREE.Mesh(
       track(new THREE.BoxGeometry(0.115, 0.056, 0.072)),
       accentBracketMat,
@@ -1799,7 +1736,7 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     attachCadEdges(rimClamp, cadEdgeMat, cadEdgeLines, track, 28);
     pod.add(rimClamp);
 
-    // 3) Silkscreened FR-4 LED Driver Circuit PCB seated in saddle recess
+    // 3) Silkscreened FR-4 Single-Red-LED Driver PCB
     const ledPcb = new THREE.Mesh(
       track(new THREE.BoxGeometry(pcbWidth, 0.138, 0.022)),
       [
@@ -1814,55 +1751,41 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     ledPcb.position.set(0, 0, 0.01);
     pod.add(ledPcb);
 
-    // 4) Axial current-limiting resistors with authentic color bands & bent metal leads
-    //    Left: R1 220Ω (Red-Red-Brown-Gold) for Red LED (D11)
-    //    Right: R2 150Ω (Brown-Green-Brown-Gold) for Green LED (D12)
-    const resistorSpecs = [
-      {
-        x: -cfg.spacingX * 0.44,
-        bands: [bandRedMat, bandRedMat, bandBrownMat, bandGoldMat],
-      },
-      {
-        x: cfg.spacingX * 0.44,
-        bands: [bandBrownMat, bandGreenMat, bandBrownMat, bandGoldMat],
-      },
-    ];
-    for (const spec of resistorSpecs) {
-      const rGroup = new THREE.Group();
-      rGroup.position.set(spec.x, -0.026, 0.03);
-      const body = new THREE.Mesh(resistorGeo, resistorTanMat);
-      body.rotation.z = Math.PI / 2;
-      rGroup.add(body);
-      const bandOffsets = [-0.018, -0.006, 0.006, 0.018];
-      spec.bands.forEach((bMat, idx) => {
-        const band = new THREE.Mesh(bandRingGeo, bMat);
-        band.rotation.z = Math.PI / 2;
-        band.position.x = bandOffsets[idx];
-        rGroup.add(band);
-      });
-      for (const endSign of [-1, 1]) {
-        const leadHoriz = new THREE.Mesh(leadWireGeo, brushedMetalMat);
-        leadHoriz.rotation.z = Math.PI / 2;
-        leadHoriz.position.set(endSign * 0.036, 0, 0);
-        const leadPin = new THREE.Mesh(
-          track(new THREE.CylinderGeometry(0.0038, 0.0038, 0.02, 6)),
-          brushedMetalMat,
-        );
-        leadPin.rotation.x = Math.PI / 2;
-        leadPin.position.set(endSign * 0.048, 0, -0.009);
-        rGroup.add(leadHoriz, leadPin);
-      }
-      pod.add(rGroup);
+    // 4) Single Axial R1 220Ω resistor (Red-Red-Brown-Gold) for Red LED (D11)
+    const rGroup = new THREE.Group();
+    rGroup.position.set(-0.045, -0.026, 0.03);
+    const body = new THREE.Mesh(resistorGeo, resistorTanMat);
+    body.rotation.z = Math.PI / 2;
+    rGroup.add(body);
+    const bandOffsets = [-0.018, -0.006, 0.006, 0.018];
+    [bandRedMat, bandRedMat, bandBrownMat, bandGoldMat].forEach((bMat, idx) => {
+      const band = new THREE.Mesh(bandRingGeo, bMat);
+      band.rotation.z = Math.PI / 2;
+      band.position.x = bandOffsets[idx];
+      rGroup.add(band);
+    });
+    for (const endSign of [-1, 1]) {
+      const leadHoriz = new THREE.Mesh(leadWireGeo, brushedMetalMat);
+      leadHoriz.rotation.z = Math.PI / 2;
+      leadHoriz.position.set(endSign * 0.036, 0, 0);
+      const leadPin = new THREE.Mesh(
+        track(new THREE.CylinderGeometry(0.0038, 0.0038, 0.02, 6)),
+        brushedMetalMat,
+      );
+      leadPin.rotation.x = Math.PI / 2;
+      leadPin.position.set(endSign * 0.048, 0, -0.009);
+      rGroup.add(leadHoriz, leadPin);
     }
+    pod.add(rGroup);
 
-    // 5) 3-Pin JST/Dupont circuit header at PCB bottom edge (D11 / GND / D12)
+    // 5) 2-Pin JST/Dupont header at PCB bottom edge (D11 / GND)
     const headerHousing = new THREE.Mesh(
-      track(new THREE.BoxGeometry(0.088, 0.036, 0.034)),
+      track(new THREE.BoxGeometry(0.064, 0.036, 0.034)),
       darkHeaderMat,
     );
     headerHousing.position.set(0, -0.068, 0.022);
     pod.add(headerHousing);
-    for (const pinX of [-0.024, 0, 0.024]) {
+    for (const pinX of [-0.014, 0.014]) {
       const pin = new THREE.Mesh(
         track(new THREE.BoxGeometry(0.007, 0.022, 0.007)),
         copperPinMat,
@@ -1871,8 +1794,7 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
       pod.add(pin);
     }
 
-    // 6) Dedicated 3-wire insulated jumper bundle (D11 Red, GND Black, D12 Green)
-    //    routed smoothly left & right around the front tactile switch into the rim harness
+    // 6) Dedicated 2-wire insulated jumper bundle (D11 Red, GND Black)
     const ledWireSpecs: Array<{
       x0: number;
       midX: number;
@@ -1880,9 +1802,8 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
       yEnd: number;
       mat: THREE.Material;
     }> = [
-      { x0: -0.024, midX: -0.115, sideTarget: -0.22, yEnd: -0.285, mat: wireRedMat },
-      { x0: 0.0, midX: 0.11, sideTarget: 0.2, yEnd: -0.305, mat: wireBlackMat },
-      { x0: 0.024, midX: 0.135, sideTarget: 0.23, yEnd: -0.27, mat: wireGreenMat },
+      { x0: -0.014, midX: -0.11, sideTarget: -0.21, yEnd: -0.285, mat: wireRedMat },
+      { x0: 0.014, midX: 0.11, sideTarget: 0.21, yEnd: -0.295, mat: wireBlackMat },
     ];
     for (const lw of ledWireSpecs) {
       const wireCurve = new THREE.CatmullRomCurve3([
@@ -1907,13 +1828,11 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     wireTie.position.set(0, -0.125, -0.008);
     pod.add(wireTie);
 
-    // 7) Protective bezel collars + 5mm High-Brightness Dual LEDs (Red D11 / Green D12)
-    for (const xOff of [-cfg.spacingX, cfg.spacingX]) {
-      const collar = new THREE.Mesh(ledCollarGeo, darkHeaderMat);
-      collar.rotation.x = Math.PI / 2;
-      collar.position.set(xOff, 0.018, 0.036);
-      pod.add(collar);
-    }
+    // 7) Protective bezel collar + Centered Single 5mm High-Brightness Red Warning LED (D11)
+    const collar = new THREE.Mesh(ledCollarGeo, darkHeaderMat);
+    collar.rotation.x = Math.PI / 2;
+    collar.position.set(0, 0.018, 0.036);
+    pod.add(collar);
 
     const redMat = track(
       new THREE.MeshStandardMaterial({
@@ -1926,26 +1845,10 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     redLedMaterials.push(redMat);
     const redStem = new THREE.Mesh(ledCylGeo, redMat);
     redStem.rotation.x = Math.PI / 2;
-    redStem.position.set(-cfg.spacingX, 0.018, 0.068);
+    redStem.position.set(0, 0.018, 0.068);
     const redBulb = new THREE.Mesh(ledDomeGeo, redMat);
-    redBulb.position.set(-cfg.spacingX, 0.018, 0.102);
+    redBulb.position.set(0, 0.018, 0.102);
     pod.add(redStem, redBulb);
-
-    const greenMat = track(
-      new THREE.MeshStandardMaterial({
-        color: 0x16a34a,
-        emissive: 0x22c55e,
-        emissiveIntensity: 1.25,
-        roughness: 0.18,
-      }),
-    );
-    greenLedMaterials.push(greenMat);
-    const greenStem = new THREE.Mesh(ledCylGeo, greenMat);
-    greenStem.rotation.x = Math.PI / 2;
-    greenStem.position.set(cfg.spacingX, 0.018, 0.068);
-    const greenBulb = new THREE.Mesh(ledDomeGeo, greenMat);
-    greenBulb.position.set(cfg.spacingX, 0.018, 0.102);
-    pod.add(greenStem, greenBulb);
 
     helmetAssembly.add(pod);
     explodableParts.push({
@@ -1959,7 +1862,7 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
       {
         partId: 'led-pod-front-optimal',
         labelKo: cfg.name,
-        sublabel: '헬멧 이마 곡면 밀착 거치 + 림 클램프 고정 · D11(적·220Ω)/D12(녹·150Ω)/GND 3선 직결 회로',
+        sublabel: '헬멧 이마 곡면 밀착 거치 + 림 클램프 고정 · D11(적색·220Ω)/GND 2선 직결 회로',
         category: 'actuator',
       },
       interactables,
@@ -2085,8 +1988,8 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     dht11Group,
     {
       partId: 'dht11',
-      labelKo: 'DHT11 헬멧 내부 벽면 밀착 두부 온습도 센서',
-      sublabel: '안전모 안쪽 이마 상단 내벽 밀착 거치 · 내부 3선 리본 배선(5V/A0/GND) · 두부 열스트레스 측정',
+      labelKo: '헬멧 내부 벽면 밀착 두부 온습도 센서 (DHT22/11)',
+      sublabel: '안전모 안쪽 이마 상단 내벽 밀착 · 내부 3선 리본 배선(5V/A0/GND) · 체감온도 비교(HI_in)',
       category: 'sensor',
     },
     interactables,
@@ -2236,16 +2139,9 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
   buzzerBezel.position.set(0.23, 1.612, 0.04);
   polygonCoverGroup.add(buzzerBezel);
 
-  // Rear HC-SR04 #2 twin ultrasonic bezels
-  for (const xOff of [-0.125, 0.125]) {
-    const rearPort = new THREE.Mesh(apertureRingGeo, apertureMat);
-    rearPort.position.set(xOff, 0.6, -1.73);
-    polygonCoverGroup.add(rearPort);
-  }
-
-  // Single Front-Upper Forehead Dual-LED rectangular cutout bezel aligned with forehead pitch
+  // Single Front-Upper Forehead Red Warning LED cutout bezel aligned with forehead pitch (Green D12 removed)
   const frontLedBezel = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.48, 0.155, 0.055)),
+    track(new THREE.BoxGeometry(0.26, 0.155, 0.055)),
     apertureMat,
   );
   frontLedBezel.position.set(0, 0.43, 1.485);
@@ -2265,7 +2161,7 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     {
       partId: 'polygon-finishing-cover',
       labelKo: '폴리곤 박스 외장 마감 케이스 (틈새 택트 연동형)',
-      sublabel: '전면 2×LED·초음파 2조·부저만 외부 노출 · 5방향 택트는 외피-모체 틈새 연동 · DHT11 내부 배치',
+      sublabel: '전면 단일 적색 LED·상단 초음파 1조·부저만 외부 노출 · 5방향 택트는 틈새 연동 · DHT22/11 내부 배치',
       category: 'cover',
     },
     interactables,
@@ -2396,10 +2292,8 @@ export function buildSmartHelmetScene(maxAniso: number): SmartHelmetRig {
     cadEdgeLines,
     shellMaterials,
     ultrasonicConeTop,
-    ultrasonicConeRear,
     fallingObjectMesh,
     redLedMaterials,
-    greenLedMaterials,
     buzzerRingMat,
     sonarWaveMesh,
     sonarWaveMat,

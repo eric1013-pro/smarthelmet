@@ -128,7 +128,7 @@ export function CinematicOverlay({
                   <span>
                     LED{' '}
                     <strong className={isCritical ? 'text-red-400' : 'text-emerald-400'}>
-                      {isCritical ? '4Hz RED' : 'GREEN'}
+                      {isCritical ? '4Hz RED' : 'OFF (SAFE)'}
                     </strong>
                   </span>
                   <span className="text-slate-600">·</span>

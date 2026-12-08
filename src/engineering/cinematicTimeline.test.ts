@@ -31,18 +31,18 @@ test('Chapter 2 & 3 sequentially mount clip-on frame then rear Arduino Uno R3 wi
   assert.ok(f3.cameraPos[2] < -2.0, 'camera should sweep behind helmet to show Uno R3 & HC-SR04 #2');
 });
 
-test('Chapter 4 activates crown, 5-way tactile switches, LEDs, and ultrasonic beams', () => {
+test('Chapter 4 activates crown, 5-way tactile switches, red LED, and ultrasonic beam', () => {
   const f4 = evaluateCinematicFrame(13.6);
   assert.equal(f4.chapter.index, 3);
   assert.equal(f4.stages.crown, 1);
   assert.equal(f4.stages.perimeter, 1);
   assert.equal(f4.stages.optional, 1);
   assert.equal(f4.beamScale, 1);
-  assert.equal(f4.greenLedOn, true);
+  assert.equal(f4.greenLedOn, false);
   assert.equal(f4.severity, 'SAFE');
 });
 
-test('Chapter 5 triggers live falling object detection, 4Hz red LEDs, and active buzzer alarm', () => {
+test('Chapter 5 triggers live falling object detection, 4Hz red LED, and active buzzer alarm', () => {
   const f5 = evaluateCinematicFrame(16.2);
   assert.equal(f5.chapter.index, 4);
   assert.ok(f5.fallingProgress !== null && f5.fallingProgress > 0.8);
@@ -57,7 +57,7 @@ test('Chapter 6 restores SAFE state and seats solid geodesic polygon finishing c
   const f6 = evaluateCinematicFrame(CINEMATIC_DURATION_SEC);
   assert.equal(f6.chapter.index, CINEMATIC_CHAPTERS.length - 1);
   assert.equal(f6.severity, 'SAFE');
-  assert.equal(f6.greenLedOn, true);
+  assert.equal(f6.greenLedOn, false);
   assert.equal(f6.buzzerActive, false);
   assert.equal(f6.stages.cover, 1);
   assert.equal(f6.polygonOpacity, 1);

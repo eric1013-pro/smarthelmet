@@ -303,7 +303,6 @@ export function SmartHelmetViewport({
             item.group.visible = true;
           }
           rig.ultrasonicConeTop.scale.set(1, 1, 1);
-          rig.ultrasonicConeRear.scale.set(1, 1, 1);
           const cfg = CAMERA_PRESETS.overview;
           camera.position.set(...cfg.pos);
           controls.target.set(...cfg.target);
@@ -357,12 +356,10 @@ export function SmartHelmetViewport({
           }
         }
 
-        // 3. Ultrasonic cones smooth expansion
+        // 3. Ultrasonic cone smooth expansion
         const showBeam = cf.beamScale > 0.01;
         rig.ultrasonicConeTop.visible = showBeam;
-        rig.ultrasonicConeRear.visible = showBeam;
         rig.ultrasonicConeTop.scale.set(cf.beamScale, cf.beamScale, cf.beamScale);
-        rig.ultrasonicConeRear.scale.set(cf.beamScale, cf.beamScale, cf.beamScale);
 
         // 4. Falling object prop + cone color response
         const topConeMat = rig.ultrasonicConeTop.material as THREE.MeshBasicMaterial;
@@ -383,9 +380,6 @@ export function SmartHelmetViewport({
           cf.redLedHz > 0 ? Math.sin(cf.timeSec * Math.PI * 2 * cf.redLedHz) >= 0 : false;
         for (const rMat of rig.redLedMaterials) {
           rMat.emissiveIntensity = cf.redLedHz > 0 && (blinkOn || isSoftwareGl) ? 3.0 : 0.08;
-        }
-        for (const gMat of rig.greenLedMaterials) {
-          gMat.emissiveIntensity = cf.greenLedOn ? 1.8 : 0.05;
         }
         rig.buzzerRingMat.emissiveIntensity = cf.buzzerActive ? 2.6 : 0.0;
 
@@ -568,9 +562,7 @@ export function SmartHelmetViewport({
       }
 
       const crownMounted = evaluateMountStageProgress(currentMount, 'crown') > 0.85;
-      const rearMounted = evaluateMountStageProgress(currentMount, 'rear') > 0.85;
       rig.ultrasonicConeTop.visible = (st.showCones || st.fallingProgress !== null) && crownMounted;
-      rig.ultrasonicConeRear.visible = st.showCones && rearMounted;
 
       if (st.fallingProgress !== null) {
         rig.fallingObjectMesh.visible = true;
@@ -598,9 +590,6 @@ export function SmartHelmetViewport({
 
       for (const rMat of rig.redLedMaterials) {
         rMat.emissiveIntensity = st.hazard.helmetRedHz > 0 && (blinkOn || isSoftwareGl) ? 2.4 : 0.08;
-      }
-      for (const gMat of rig.greenLedMaterials) {
-        gMat.emissiveIntensity = st.hazard.helmetGreenOn ? 1.35 : 0.05;
       }
 
       const buzzerOn = st.hazard.buzzerMode !== 'OFF';

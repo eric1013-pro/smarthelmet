@@ -29,6 +29,12 @@ import {
   MOUNT_STEPS,
 } from './engineering/mountingVisualizer';
 import {
+  appendTelemetrySample,
+  createInitialTelemetryHistory,
+  generateNextTelemetrySample,
+  type TelemetrySample,
+} from './engineering/telemetryStream';
+import {
   SmartHelmetViewport,
   type SmartHelmetViewportHandle,
 } from './scene/SmartHelmetViewport';
@@ -38,8 +44,9 @@ import { CadViewportTools } from './components/CadViewportTools';
 import { CinematicOverlay } from './components/CinematicOverlay';
 import { Blueprint2DView } from './components/Blueprint2DView';
 import { WiringAndBomView } from './components/WiringAndBomView';
+import { FirmwareCodeView } from './components/FirmwareCodeView';
 
-type WorkspaceMode = '3d' | 'cinematic' | '2d' | 'wiring';
+type WorkspaceMode = '3d' | 'cinematic' | '2d' | 'wiring' | 'firmware';
 
 function playBuzzerBeep(rapid: boolean) {
   try {
@@ -88,8 +95,11 @@ export default function App() {
     includeDht11: true,
     includeMq2: false,
     includeKy037: false,
-    ambientTempC: 20,
-    rearObstacleCm: 185,
+    ambientTempC: 30,
+    ambientHumidityPct: 60,
+    innerTempC: 31,
+    innerHumidityPct: 60,
+    heatThresholdDiffC: 3.0,
     gasPpm: 45,
   });
 
@@ -99,6 +109,11 @@ export default function App() {
   const [fallingDistCm, setFallingDistCm] = useState(300);
   const [fallingSpeedCmPerSec, setFallingSpeedCmPerSec] = useState(0);
   const [inspectedPart, setInspectedPart] = useState<InspectablePartMeta | null>(null);
+  const [telemetrySamples, setTelemetrySamples] = useState<TelemetrySample[]>(() =>
+    createInitialTelemetryHistory(30, 24, 0.65),
+  );
+  const telemetrySeqRef = useRef(24);
+  const telemetryTimeRef = useRef(24 * 0.65);
 
   // Cinematic Showcase & MP4 Video Export State
   const [cinematicTime, setCinematicTime] = useState(0);
@@ -110,6 +125,45 @@ export default function App() {
   const fallingTimerRef = useRef<number | null>(null);
   const viewportHandleRef = useRef<SmartHelmetViewportHandle | null>(null);
   const exportCancelledRef = useRef(false);
+  const telemetryInputsRef = useRef({
+    ambientTempC: 20,
+    includeDht11: true,
+    fallingDistanceCm: 300,
+    fallingSpeedCmPerSec: 0,
+    fallingDetected: false,
+  });
+
+  useEffect(() => {
+    telemetryInputsRef.current = {
+      ambientTempC: modularConfig.ambientTempC,
+      includeDht11: modularConfig.includeDht11,
+      fallingDistanceCm: fallingDistCm,
+      fallingSpeedCmPerSec,
+      fallingDetected,
+    };
+  }, [
+    modularConfig.ambientTempC,
+    modularConfig.includeDht11,
+    fallingDistCm,
+    fallingSpeedCmPerSec,
+    fallingDetected,
+  ]);
+
+  // Continuous live telemetry stream (650ms cadence) when viewing 3D CAD workspace
+  useEffect(() => {
+    if (mode !== '3d' || isRecording) return;
+    const id = window.setInterval(() => {
+      telemetrySeqRef.current += 1;
+      telemetryTimeRef.current += 0.65;
+      const next = generateNextTelemetrySample(
+        telemetrySeqRef.current,
+        telemetryTimeRef.current,
+        telemetryInputsRef.current,
+      );
+      setTelemetrySamples((prev) => appendTelemetrySample(prev, next));
+    }, 650);
+    return () => window.clearInterval(id);
+  }, [mode, isRecording]);
 
   const weightMetrics = useMemo(
     () => evaluateSystemWeightAndCoG(modularConfig),
@@ -124,9 +178,14 @@ export default function App() {
         fallingDistanceCm: fallingDistCm,
         fallingSpeedCmPerSec,
         impactDirection,
-        rearObstacleCm: modularConfig.rearObstacleCm,
         gasPpm: modularConfig.gasPpm,
         includeMq2: modularConfig.includeMq2,
+        includeDht11: modularConfig.includeDht11,
+        ambientTempC: modularConfig.ambientTempC,
+        ambientHumidityPct: modularConfig.ambientHumidityPct,
+        headTempC: modularConfig.innerTempC,
+        headHumidityPct: modularConfig.innerHumidityPct,
+        heatThresholdDiffC: modularConfig.heatThresholdDiffC,
         activeWorkerCount: 8,
       }),
     [
@@ -134,9 +193,14 @@ export default function App() {
       fallingDistCm,
       fallingSpeedCmPerSec,
       impactDirection,
-      modularConfig.rearObstacleCm,
+      modularConfig.ambientHumidityPct,
+      modularConfig.ambientTempC,
       modularConfig.gasPpm,
+      modularConfig.heatThresholdDiffC,
+      modularConfig.includeDht11,
       modularConfig.includeMq2,
+      modularConfig.innerHumidityPct,
+      modularConfig.innerTempC,
     ],
   );
 
@@ -317,7 +381,8 @@ export default function App() {
     setImpactDirection('NONE');
     setModularConfig((prev) => ({
       ...prev,
-      rearObstacleCm: Math.max(120, prev.rearObstacleCm),
+      innerTempC: Math.min(prev.innerTempC ?? prev.ambientTempC + 1, prev.ambientTempC + 1),
+      innerHumidityPct: prev.ambientHumidityPct ?? 60,
       gasPpm: Math.min(80, prev.gasPpm),
     }));
   }, []);
@@ -350,6 +415,22 @@ export default function App() {
       if (analysis.detected) {
         setFallingDetected(true);
       }
+
+      // Push high-resolution falling ultrasonic sample directly into D3 telemetry graph
+      telemetrySeqRef.current += 1;
+      telemetryTimeRef.current += 0.065;
+      const burstSample = generateNextTelemetrySample(
+        telemetrySeqRef.current,
+        telemetryTimeRef.current,
+        {
+          ambientTempC: telemetryInputsRef.current.ambientTempC,
+          includeDht11: telemetryInputsRef.current.includeDht11,
+          fallingDistanceCm: analysis.latestDistanceCm,
+          fallingSpeedCmPerSec: analysis.closingSpeedCmPerSec,
+          fallingDetected: analysis.detected,
+        },
+      );
+      setTelemetrySamples((prev) => appendTelemetrySample(prev, burstSample));
 
       if (progress >= 1 && fallingTimerRef.current !== null) {
         window.clearInterval(fallingTimerRef.current);
@@ -485,6 +566,7 @@ export default function App() {
               { id: '3d', label: '3D 모델링' },
               { id: '2d', label: '2D 설계 도면' },
               { id: 'wiring', label: '부품 및 배선도' },
+              { id: 'firmware', label: '펌웨어 · 체감온도' },
             ] as const
           ).map((item) => {
             const active =
@@ -684,7 +766,7 @@ export default function App() {
                         <span>
                           LED{' '}
                           <strong className={hazard.helmetRedHz > 0 ? 'text-red-600' : 'text-emerald-700'}>
-                            {hazard.helmetRedHz > 0 ? `적색 ${hazard.helmetRedHz}Hz` : '녹색 정상'}
+                            {hazard.helmetRedHz > 0 ? `적색 ${hazard.helmetRedHz}Hz` : '소등 (정상)'}
                           </strong>
                         </span>
                         <span aria-hidden="true">·</span>
@@ -700,7 +782,7 @@ export default function App() {
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>
-                          후면 <strong className="text-slate-900">{modularConfig.rearObstacleCm}cm</strong>
+                          내부 <strong className="text-slate-900">{modularConfig.innerTempC}°C/{modularConfig.innerHumidityPct}%</strong>
                         </span>
                       </div>
                     </div>
@@ -742,17 +824,17 @@ export default function App() {
                                   cover: 'open' as ShellCoverMode,
                                 },
                                 {
-                                  label: '③ 후면 MCU 모듈 (Arduino Uno R3 · 2500mAh · HC #2)',
+                                  label: '③ 후면 MCU 모듈 (Arduino Uno R3 · 2500mAh 배터리)',
                                   cam: 'rear' as CameraPresetId,
                                   cover: 'open' as ShellCoverMode,
                                 },
                                 {
-                                  label: '④ 전면 밀착 2×LED 회로 & 외피-모체 틈새 5방향 택트',
+                                  label: '④ 전면 단일 적색 LED(D11) & 틈새 5방향 택트',
                                   cam: 'front' as CameraPresetId,
                                   cover: 'open' as ShellCoverMode,
                                 },
                                 {
-                                  label: '⑤ 헬멧 내벽 밀착 온습도(DHT11) · 확장 센서 슬롯',
+                                  label: '⑤ 헬멧 내벽 밀착 온습도(DHT22/11) · 확장 센서 슬롯',
                                   cam: 'overview' as CameraPresetId,
                                   cover: 'open' as ShellCoverMode,
                                 },
@@ -865,6 +947,8 @@ export default function App() {
               onTriggerFalling={handleTriggerFalling}
               onResetSafe={handleResetSafe}
               hazard={hazard}
+              telemetrySamples={telemetrySamples}
+              fallingDetected={fallingDetected}
               audioEnabled={audioEnabled}
               onToggleAudio={() => setAudioEnabled((a) => !a)}
             />
@@ -887,10 +971,13 @@ export default function App() {
         {mode === 'wiring' && (
           <WiringAndBomView
             modularConfig={modularConfig}
+            onChangeModularConfig={handleUpdateModularConfig}
             weightMetrics={weightMetrics}
             powerMetrics={powerMetrics}
           />
         )}
+
+        {mode === 'firmware' && <FirmwareCodeView />}
       </main>
     </div>
   );

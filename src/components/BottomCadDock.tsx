@@ -9,10 +9,13 @@ import {
   type ShellCoverMode,
   type WeightAndCoGMetrics,
 } from '../engineering/helmetEngine';
+import { evaluateDualHeatIndexAlarm } from '../engineering/heatIndex';
 import {
   getActiveMountStepMeta,
   MOUNT_STEPS,
 } from '../engineering/mountingVisualizer';
+import type { TelemetrySample } from '../engineering/telemetryStream';
+import { SimulationTelemetryDashboard } from './SimulationTelemetryDashboard';
 
 export type DockTabId = 'assembly' | 'simulation' | 'modules';
 
@@ -44,6 +47,8 @@ interface BottomCadDockProps {
   onTriggerFalling: () => void;
   onResetSafe: () => void;
   hazard: HazardOutput;
+  telemetrySamples: TelemetrySample[];
+  fallingDetected: boolean;
   audioEnabled: boolean;
   onToggleAudio: () => void;
 }
@@ -92,10 +97,20 @@ export function BottomCadDock({
   onTriggerFalling,
   onResetSafe,
   hazard,
+  telemetrySamples,
+  fallingDetected,
   audioEnabled,
   onToggleAudio,
 }: BottomCadDockProps) {
   const soundSpeed = calculateSpeedOfSound(modularConfig.ambientTempC);
+  const heatEval = evaluateDualHeatIndexAlarm({
+    tempOutC: modularConfig.ambientTempC,
+    humOutPct: modularConfig.ambientHumidityPct ?? 60,
+    tempInC: modularConfig.innerTempC ?? modularConfig.ambientTempC + 1,
+    humInPct: modularConfig.innerHumidityPct ?? 60,
+    thresholdDiffC: modularConfig.heatThresholdDiffC ?? 3.0,
+    strictTableRange: false,
+  });
   const activeMountMeta = getActiveMountStepMeta(mountProgress);
   const isOpen = !collapsed;
 
@@ -359,30 +374,60 @@ export function BottomCadDock({
                 </button>
               </div>
 
-              {/* Rear Ultrasonic Distance & Gas Slider */}
-              <div className="flex flex-wrap items-center gap-5 text-xs text-slate-700">
-                <div className="flex items-center gap-2.5 flex-1 min-w-[200px]">
-                  <label htmlFor="rear-dist-slider" className="whitespace-nowrap font-medium">
-                    후면 초음파 #2 거리
+              {/* Dual-DHT Heat Index Comparison (HI_in vs HI_out + 3.0°C) & Gas Slider */}
+              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-700">
+                <div className="flex items-center gap-2 flex-1 min-w-[210px]">
+                  <label htmlFor="outer-temp-slider" className="whitespace-nowrap font-medium">
+                    외부 기준 (PF1)
                   </label>
                   <input
-                    id="rear-dist-slider"
+                    id="outer-temp-slider"
                     type="range"
-                    min={30}
-                    max={250}
-                    value={modularConfig.rearObstacleCm}
+                    min={25}
+                    max={40}
+                    value={Math.max(25, Math.min(40, Math.round(modularConfig.ambientTempC)))}
                     onChange={(e) =>
-                      onChangeModularConfig({ rearObstacleCm: Number(e.target.value) })
+                      onChangeModularConfig({ ambientTempC: Number(e.target.value) })
                     }
                     className="cad-slider flex-1"
                   />
-                  <span className="font-mono-tabular w-12 text-right">
-                    {modularConfig.rearObstacleCm}cm
+                  <span className="font-mono-tabular w-24 text-right">
+                    {modularConfig.ambientTempC}°C / HI {heatEval.heatIndexOutC.toFixed(1)}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 flex-1 min-w-[210px]">
+                  <label htmlFor="inner-temp-slider" className="whitespace-nowrap font-medium">
+                    내부 두부 (A0)
+                  </label>
+                  <input
+                    id="inner-temp-slider"
+                    type="range"
+                    min={25}
+                    max={40}
+                    value={Math.max(
+                      25,
+                      Math.min(40, Math.round(modularConfig.innerTempC ?? modularConfig.ambientTempC + 1)),
+                    )}
+                    onChange={(e) =>
+                      onChangeModularConfig({ innerTempC: Number(e.target.value) })
+                    }
+                    className="cad-slider flex-1"
+                  />
+                  <span
+                    className={`font-mono-tabular w-28 text-right font-semibold ${
+                      heatEval.diffC >= (modularConfig.heatThresholdDiffC ?? 3.0)
+                        ? 'text-red-600'
+                        : 'text-slate-700'
+                    }`}
+                  >
+                    {modularConfig.innerTempC ?? modularConfig.ambientTempC + 1}°C / Δ
+                    {heatEval.diffC >= 0 ? `+${heatEval.diffC.toFixed(1)}` : heatEval.diffC.toFixed(1)}°C
                   </span>
                 </div>
 
                 {modularConfig.includeMq2 && (
-                  <div className="flex items-center gap-2.5 flex-1 min-w-[200px]">
+                  <div className="flex items-center gap-2.5 flex-1 min-w-[190px]">
                     <label htmlFor="mq2-slider" className="whitespace-nowrap font-medium">
                       MQ-2 가스 농도
                     </label>
@@ -395,12 +440,19 @@ export function BottomCadDock({
                       onChange={(e) => onChangeModularConfig({ gasPpm: Number(e.target.value) })}
                       className="cad-slider flex-1"
                     />
-                    <span className="font-mono-tabular w-16 text-right">
+                    <span className="font-mono-tabular w-14 text-right">
                       {modularConfig.gasPpm}ppm
                     </span>
                   </div>
                 )}
               </div>
+
+              {/* Real-time D3.js Helmet Interior Temp/Humidity & Falling Object Dashboard */}
+              <SimulationTelemetryDashboard
+                samples={telemetrySamples}
+                includeDht11={modularConfig.includeDht11}
+                fallingDetected={fallingDetected}
+              />
             </div>
           )}
 
@@ -417,7 +469,7 @@ export function BottomCadDock({
                       onChange={(e) => onChangeModularConfig({ includeDht11: e.target.checked })}
                       className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
                     />
-                    DHT11 온습도 (+4g)
+                    DHT22/11 내부 온습도 (+4g)
                   </label>
                   <label className="inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
                     <input

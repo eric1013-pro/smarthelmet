@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>4팀 포스터 — KCs 무천공 탈부착 모듈형 스마트 안전모</title>
+  <style>
+    @page {
+      size: 297mm 420mm;
+      margin: 0;
+    }
+    :root {
+      --navy: #14284B;
+      --blue: #2F6FDE;
+      --lblue: #7FB0FF;
+      --slate: #9AA8BF;
+      --pale: #E3EAF6;
+      --ink: #1E293B;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 297mm;
+      height: 420mm;
+      background: #FFFFFF;
+      font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+      color: var(--ink);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet {
+      width: 297mm;
+      height: 420mm;
+      padding: 6.5mm 7mm 5.5mm 7mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3.2mm;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    /* Header */
+    .header {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 2.5mm;
+      padding: 3.8mm 5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+    .header-left { flex: 1; }
+    .header-kicker {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: var(--lblue);
+      letter-spacing: 0.3px;
+      margin-bottom: 1mm;
+    }
+    .header-title {
+      font-size: 16.5pt;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.3px;
+      margin-bottom: 1.4mm;
+    }
+    .header-meta {
+      font-size: 8.6pt;
+      color: var(--pale);
+      font-weight: 600;
+    }
+    .header-meta strong { color: #FFFFFF; }
+    .header-logo {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: 1.85fr 0.72fr 0.72fr 0.72fr;
+      gap: 2.8mm;
+    }
+    .summary-card {
+      background: var(--pale);
+      border-left: 1.2mm solid var(--navy);
+      border-radius: 2mm;
+      padding: 2.4mm 3.4mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .summary-lbl {
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.7mm;
+    }
+    .summary-txt {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 0.35mm solid var(--pale);
+      border-top: 0.9mm solid var(--blue);
+      border-radius: 2mm;
+      padding: 1.8mm 2.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 14.5pt;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.05;
+    }
+    .kpi-lbl {
+      font-size: 7.2pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 0.8mm;
+      line-height: 1.2;
+    }
+
+    /* Main 2 Columns */
+    .main-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      min-height: 0;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      min-height: 0;
+    }
+
+    /* Section Card */
+    .sec {
+      border: 0.35mm solid var(--pale);
+      border-radius: 2.2mm;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sec-grow { flex: 1; min-height: 0; }
+    .sec-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 1.8mm 3.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2mm;
+    }
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+    .sec-num {
+      background: var(--lblue);
+      color: var(--navy);
+      font-size: 8.5pt;
+      font-weight: 900;
+      width: 4.8mm;
+      height: 4.8mm;
+      border-radius: 1.2mm;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sec-title {
+      font-size: 9.8pt;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .sec-sub {
+      font-size: 7.1pt;
+      color: var(--pale);
+      font-weight: 600;
+    }
+    .sec-body {
+      padding: 2.5mm 3mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+      flex: 1;
+    }
+
+    /* Subsection heading */
+    .sub-h {
+      font-size: 8.3pt;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 1mm solid var(--blue);
+      padding-left: 1.8mm;
+      margin-bottom: 0.9mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .video-cue {
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 6.7pt;
+      font-weight: 800;
+      padding: 0.45mm 1.8mm;
+      border-radius: 1.2mm;
+      letter-spacing: 0.1px;
+    }
+    .p-txt {
+      font-size: 7.9pt;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    .ul-tight {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7mm;
+    }
+    .ul-tight li {
+      font-size: 7.8pt;
+      line-height: 1.34;
+      padding-left: 2.5mm;
+      position: relative;
+      color: var(--ink);
+    }
+    .ul-tight li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: 900;
+    }
+    .ul-slate li::before { color: var(--slate); }
+
+    /* Figure box & Caption */
+    .fig-box {
+      border: 0.3mm solid var(--pale);
+      border-radius: 1.6mm;
+      padding: 1.4mm;
+      background: #FFFFFF;
+    }
+    .fig-cap {
+      font-size: 7.1pt;
+      font-weight: 700;
+      color: var(--slate);
+      text-align: center;
+      margin-top: 1mm;
+    }
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8mm;
+    }
+    .photo-item {
+      position: relative;
+      border-radius: 1.2mm;
+      overflow: hidden;
+      border: 0.25mm solid var(--pale);
+      background: #F8FAFC;
+    }
+    .photo-item img {
+      width: 100%;
+      height: 29mm;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-item.tall img { height: 34.5mm; }
+    .photo-tag {
+      position: absolute;
+      left: 1.2mm;
+      bottom: 1.2mm;
+      background: rgba(20, 40, 75, 0.88);
+      color: #FFFFFF;
+      font-size: 6.4pt;
+      font-weight: 700;
+      padding: 0.4mm 1.3mm;
+      border-radius: 0.8mm;
+    }
+
+    /* Tables */
+    table.tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.3pt;
+    }
+    table.tbl th, table.tbl td {
+      border: 0.25mm solid #CBD5E1;
+      padding: 1.55mm 1.7mm;
+      text-align: left;
+      line-height: 1.3;
+      vertical-align: middle;
+    }
+    table.tbl th {
+      background: var(--pale);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 7.3pt;
+    }
+    table.tbl th.th-prob {
+      background: #EDF1F7;
+      color: #475569;
+      border-bottom: 0.5mm solid var(--slate);
+    }
+    table.tbl th.th-sol {
+      background: var(--pale);
+      color: var(--navy);
+      border-bottom: 0.5mm solid var(--blue);
+    }
+    .b-blue { color: var(--blue); font-weight: 800; }
+    .b-navy { color: var(--navy); font-weight: 800; }
+    .b-slate { color: #475569; font-weight: 700; }
+
+    /* Highlight Stat Box next to Fig 7 */
+    .analysis-row {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 2.2mm;
+      align-items: stretch;
+    }
+    .fig7-wrap {
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 1.8mm;
+      align-items: stretch;
+    }
+    .stat-callout {
+      background: var(--pale);
+      border-radius: 1.6mm;
+      padding: 1.8mm 2mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 0.9mm solid var(--blue);
+    }
+    .stat-title {
+      font-size: 7.1pt;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .stat-item {
+      border-top: 0.25mm solid #CBD5E1;
+      padding-top: 1mm;
+    }
+    .stat-num {
+      font-size: 11.2pt;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.05;
+    }
+    .stat-desc {
+      font-size: 6.4pt;
+      color: var(--navy);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Two-column internal splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2mm;
+    }
+    .info-pill-box {
+      background: #F8FAFC;
+      border: 0.25mm solid var(--pale);
+      border-radius: 1.5mm;
+      padding: 1.7mm 2.1mm;
+    }
+    .ref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+    .ref-list {
+      flex: 1;
+      font-size: 6.9pt;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    .qr-card {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #FFFFFF;
+      border: 0.3mm solid var(--pale);
+      border-radius: 1.5mm;
+      padding: 1.2mm 1.6mm;
+    }
+    .qr-lbl {
+      font-size: 6.2pt;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.6mm;
+      text-align: center;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 0.45mm solid var(--navy);
+      padding-top: 1.4mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.3pt;
+      color: var(--muted);
+    }
+    .footer strong { color: var(--navy); }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <div class="header-kicker">임베디드시스템 Term Project · 강남대학교 ICT융합공학부</div>
+        <h1 class="header-title">KCs 무천공 탈부착 모듈형 스마트 안전모 및 중앙 관제 시스템</h1>
+        <div class="header-meta">
+          <strong>팀명</strong> D4 (4팀) &nbsp;|&nbsp; <strong>팀원</strong> 한승완(팀장) · 한민서 · 한성우 · 유진혁 &nbsp;|&nbsp; <strong>구현</strong> Arduino Uno R3 × ATmega128 (TPK-128V2.4)
+        </div>
+      </div>
+      <div class="header-logo"><svg viewBox="0 0 88 88" width="54" height="54" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="44" cy="44" r="41" fill="#FFFFFF" stroke="#7FB0FF" stroke-width="2.2"/>
+    <circle cx="44" cy="44" r="35" fill="#14284B" stroke="#2F6FDE" stroke-width="1.5"/>
+    <circle cx="44" cy="44" r="24" fill="#FFFFFF"/>
+    <path id="topArc" d="M 15,44 A 29,29 0 1,1 73,44" fill="none"/>
+    <text font-size="6.6" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">
+      <textPath href="#topArc" startOffset="50%" text-anchor="middle">KANGNAM UNIVERSITY</textPath>
+    </text>
+    <text x="44" y="39" text-anchor="middle" font-size="9.5" font-weight="900" fill="#14284B">강남대</text>
+    <text x="44" y="50" text-anchor="middle" font-size="6.3" font-weight="800" fill="#2F6FDE">ICT융합공학부</text>
+    <text x="44" y="59" text-anchor="middle" font-size="5.6" font-weight="700" fill="#475569">EST. 1946</text>
+    <text x="44" y="76" text-anchor="middle" font-size="6.2" font-weight="800" fill="#7FB0FF">1946</text>
+  </svg></div>
+    </header>
+
+    <!-- KPI SUMMARY STRIP -->
+    <section class="kpi-strip">
+      <div class="summary-card">
+        <div class="summary-lbl">한 줄 요약</div>
+        <div class="summary-txt">KCs 안전모 천공 없이 탈부착해 낙하·충격·열사병을 0.1초 주기로 동시 관제하는 듀얼 MCU 안전 시스템</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">100%</div>
+        <div class="kpi-lbl">초음파 정상 수신율<br/>(1,664 / 1,664 샘플)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0.61%</div>
+        <div class="kpi-lbl">정지 거리 변동계수 CV<br/>(평균 177.4 ± 1.1 cm)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">−100%</div>
+        <div class="kpi-lbl">크로스토크 오탐 제거<br/>(526건 → 0건)</div>
+      </div>
+    </section>
+
+    <!-- MAIN 2-COLUMN BODY -->
+    <main class="main-grid">
+      <!-- LEFT COLUMN: 1. 개요 / 2. 시스템 설계 및 구현 / 5. 참고문헌 -->
+      <div class="col">
+        <!-- 1. 개요 -->
+        <section class="sec">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-num">1</span>
+              <span class="sec-title">개요</span>
+            </div>
+            <span class="sec-sub">배경 · 한계 · 정량 목표</span>
+          </div>
+          <div class="sec-body">
+            <div class="split-2">
+              <div>
+                <div class="sub-h">프로젝트 배경 및 필요성</div>
+                <p class="p-txt">건설·산업현장의 추락·낙하물·온열질환 재해가 지속되나 일반 안전모는 수동 방호에 그쳐 실시간 위험 경고와 관리자 관제가 불가함(KOSHA 재해 기준).</p>
+                <div class="sub-h" style="margin-top:1.8mm;">기존 방식의 한계</div>
+                <ul class="ul-tight ul-slate">
+                  <li>상용 일체형 스마트 안전모는 대당 30~45만 원 고가로 보급·교체 부담</li>
+                  <li>모체 천공·나사 고정 개조 시 KCs 안전인증 및 AC 20kV 절연 성능 훼손</li>
+                </ul>
+                <div class="sub-h" style="margin-top:1.8mm;">프로젝트 목표</div>
+                <ul class="ul-tight">
+                  <li>무천공 탈부착 외피 및 듀얼 MCU UART0(9600 bps, 오차 0.0%) 통합 구현</li>
+                  <li>초음파 크로스토크 오탐률 0% 및 정지 거리 변동계수(CV) 1.0% 이하 확보</li>
+                  <li>4분 연속 실측에서 3대 위험(낙하·열사병·충격) 간섭 없이 100% 분리 검출</li>
+                </ul>
+              </div>
+              <div class="fig-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div class="sub-h" style="margin-bottom:1.2mm;">
+                  <span>탈부착 외피 시제품</span>
+                  <span class="video-cue">▶ 영상 Slide 2</span>
+                </div>
+                <div class="photo-pair">
+                  <div class="photo-item">
+                    <img src="assets/optimized/fig1_before_case.jpg" alt="케이스 장착 전" />
+                    <span class="photo-tag">케이스 장착 전</span>
+                  </div>
+                  <div class="photo-item">
+                    <img src="assets/optimized/fig1_after_case.jpg" alt="케이스 장착 후" />
+                    <span class="photo-tag">탈부착 외피 후</span>
+                  </div>
+                </div>
+                <div class="fig-cap">그림 1. 무천공 스마트 안전모 (외피 장착 전 · 후)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 시스템 설계 및 구현 -->
+        <section class="sec sec-grow">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-num">2</span>
+              <span class="sec-title">시스템 설계 및 구현</span>
+            </div>
+            <span class="sec-sub">듀얼 MCU 회로 · 포트 분리 · 비블로킹 FSM</span>
+          </div>
+          <div class="sec-body">
+            <div>
+              <div class="sub-h">전체 시스템 구성도 및 포트 무충돌 회로</div>
+              <div class="fig-box">
+                <svg viewBox="0 0 560 228" style="width:100%; height:auto; display:block; background:#FFFFFF;">
+    <defs>
+      <marker id="arrNavy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0,1 L7,4 L0,7 Z" fill="#14284B"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0,1 L7,4 L0,7 Z" fill="#2F6FDE"/>
+      </marker>
+    </defs>
+
+    <!-- Board 1 Container: Arduino Uno R3 -->
+    <rect x="4" y="4" width="218" height="174" rx="5" fill="#F8FAFC" stroke="#2F6FDE" stroke-width="1.4"/>
+    <rect x="4" y="4" width="218" height="20" rx="4" fill="#2F6FDE"/>
+    <text x="113" y="17" text-anchor="middle" font-size="8.3" font-weight="800" fill="#FFFFFF">Board 1 · 헬멧 센서 노드 (Arduino Uno R3 · 16MHz)</text>
+
+    <!-- Board 1 Sensors (Left) -->
+    <rect x="10" y="30" width="112" height="36" rx="3" fill="#FFFFFF" stroke="#7FB0FF" stroke-width="1"/>
+    <text x="15" y="41" font-size="7.3" font-weight="800" fill="#14284B">상단 초음파 HC-SR04 (D2·D3)</text>
+    <text x="15" y="51" font-size="6.5" fill="#475569">풀업 플로팅 검사 + 5µs 차단</text>
+    <text x="15" y="60" font-size="6.5" fill="#2F6FDE" font-weight="700">≤30cm / 급접근(≥80cm/s) · c(T)</text>
+
+    <rect x="10" y="71" width="112" height="36" rx="3" fill="#FFFFFF" stroke="#7FB0FF" stroke-width="1"/>
+    <text x="15" y="82" font-size="7.3" font-weight="800" fill="#14284B">5방향 충격 택트 (D6~D10)</text>
+    <text x="15" y="92" font-size="6.5" fill="#475569">N(앞)·S(뒤)·E(우)·W(좌)·TOP(위)</text>
+    <text x="15" y="101" font-size="6.5" fill="#2F6FDE" font-weight="700">INPUT_PULLUP · 대각선 2핀 결선</text>
+
+    <rect x="10" y="112" width="112" height="30" rx="3" fill="#FFFFFF" stroke="#7FB0FF" stroke-width="1"/>
+    <text x="15" y="123" font-size="7.3" font-weight="800" fill="#14284B">내부 DHT11 온습도 (A0)</text>
+    <text x="15" y="134" font-size="6.5" fill="#475569">10kΩ 풀업 · 16×16 체감온도 LUT</text>
+
+    <rect x="10" y="147" width="206" height="25" rx="3" fill="#E3EAF6" stroke="#9AA8BF" stroke-width="0.9"/>
+    <text x="15" y="158" font-size="7.1" font-weight="800" fill="#14284B">로컬 출력: 적색 LED(D11, 220Ω) · 부저(D13, 2N2222+1N4148)</text>
+    <text x="15" y="167" font-size="6.4" fill="#475569">tone() 3종 경보음 분리 · 후방 초음파(#2)·녹색 LED(D12) 제거 경량화</text>
+
+    <!-- Board 1 MCU Pin Column -->
+    <rect x="130" y="30" width="86" height="112" rx="3" fill="#14284B"/>
+    <text x="173" y="44" text-anchor="middle" font-size="7.8" font-weight="800" fill="#FFFFFF">ATmega328P</text>
+    <text x="173" y="54" text-anchor="middle" font-size="6.4" fill="#7FB0FF">비블로킹 루프 (5V)</text>
+    <line x1="136" y1="60" x2="210" y2="60" stroke="#2F6FDE" stroke-width="0.8"/>
+    <text x="136" y="72" font-size="6.5" fill="#FFFFFF">D2/D3  ← ECHO/TRIG</text>
+    <text x="136" y="83" font-size="6.5" fill="#FFFFFF">D6~10  ← 5-Way Tact</text>
+    <text x="136" y="94" font-size="6.5" fill="#FFFFFF">A0     ← DHT11 (2.2s)</text>
+    <text x="136" y="105" font-size="6.5" fill="#FFFFFF">D11/13 → LED / Buzzer</text>
+    <line x1="136" y1="112" x2="210" y2="112" stroke="#2F6FDE" stroke-width="0.8"/>
+    <text x="136" y="124" font-size="6.8" font-weight="700" fill="#7FB0FF">D1(TX) → UART0 송신</text>
+    <text x="136" y="135" font-size="6.8" font-weight="700" fill="#7FB0FF">D4(RX) ← 상태 반환</text>
+
+    <!-- Arrows from Sensors to MCU -->
+    <line x1="122" y1="48" x2="129" y2="48" stroke="#14284B" stroke-width="1.2"/>
+    <line x1="122" y1="89" x2="129" y2="89" stroke="#14284B" stroke-width="1.2"/>
+    <line x1="122" y1="127" x2="129" y2="127" stroke="#14284B" stroke-width="1.2"/>
+
+    <!-- Center UART0 Bridge -->
+    <rect x="228" y="42" width="102" height="86" rx="4" fill="#E3EAF6" stroke="#14284B" stroke-width="1.1"/>
+    <text x="279" y="55" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14284B">유선 UART0 직결</text>
+    <text x="279" y="65" text-anchor="middle" font-size="6.5" fill="#2F6FDE" font-weight="700">9600-8N1 · UBRR0=95</text>
+    <text x="279" y="74" text-anchor="middle" font-size="6.3" fill="#14284B">보레이트 오차 0.0% · 공통 GND</text>
+    <line x1="234" y1="80" x2="324" y2="80" stroke="#9AA8BF" stroke-width="0.8"/>
+    <text x="279" y="92" text-anchor="middle" font-size="6.3" font-weight="700" fill="#14284B">@T,H,Imp,Val,Fall,Dist</text>
+    <text x="279" y="101" text-anchor="middle" font-size="6.1" fill="#475569">100 ms 주기 · 330Ω 보호</text>
+    <text x="279" y="114" text-anchor="middle" font-size="6.3" font-weight="700" fill="#2F6FDE">$M,W3,Reason,HI (500ms)</text>
+    <text x="279" y="123" text-anchor="middle" font-size="6.0" fill="#475569">※ 업로드 후 ISP 분리</text>
+
+    <!-- Bidirectional UART Arrows -->
+    <line x1="222" y1="95" x2="228" y2="95" stroke="#14284B" stroke-width="1.4"/>
+    <line x1="330" y1="95" x2="337" y2="95" stroke="#14284B" stroke-width="1.4" marker-end="url(#arrNavy)"/>
+    <line x1="336" y1="112" x2="330" y2="112" stroke="#2F6FDE" stroke-width="1.4"/>
+    <line x1="228" y1="112" x2="223" y2="112" stroke="#2F6FDE" stroke-width="1.4" marker-end="url(#arrBlue)"/>
+
+    <!-- Board 2 Container: ATmega128 TPK-128V2.4 -->
+    <rect x="338" y="4" width="218" height="174" rx="5" fill="#F8FAFC" stroke="#14284B" stroke-width="1.4"/>
+    <rect x="338" y="4" width="218" height="20" rx="4" fill="#14284B"/>
+    <text x="447" y="17" text-anchor="middle" font-size="8.3" font-weight="800" fill="#FFFFFF">Board 2 · 중앙 관제 보드 (ATmega128 · 14.7456MHz)</text>
+
+    <!-- Board 2 MCU Pin Column -->
+    <rect x="342" y="30" width="90" height="112" rx="3" fill="#14284B"/>
+    <text x="387" y="44" text-anchor="middle" font-size="7.6" font-weight="800" fill="#FFFFFF">ATmega128</text>
+    <text x="387" y="54" text-anchor="middle" font-size="6.1" fill="#7FB0FF">포트 무충돌 분리 배치</text>
+    <line x1="347" y1="60" x2="427" y2="60" stroke="#2F6FDE" stroke-width="0.8"/>
+    <text x="347" y="71" font-size="5.9" fill="#7FB0FF" font-weight="700">PE0/PE1 ↔ UART0 링버퍼</text>
+    <text x="347" y="82" font-size="5.9" fill="#FFFFFF">PA·PC0~2 → 16×2 LCD</text>
+    <text x="347" y="93" font-size="5.9" fill="#FFFFFF">PD0~7 → 8인 LED(W03)</text>
+    <text x="347" y="104" font-size="5.9" fill="#FFFFFF">PB·PG0~3 → 4자리 FND</text>
+    <text x="347" y="115" font-size="5.9" fill="#FFFFFF">PE3/PE4~7 ↔ 부저/X4~7</text>
+    <text x="347" y="126" font-size="5.9" fill="#FFFFFF">PF1/PF4~7 ← DHT/JTAG</text>
+    <text x="347" y="137" font-size="5.9" fill="#7FB0FF">EEPROM 4KB → 이력 저장</text>
+
+    <!-- Board 2 Peripherals (Right) -->
+    <rect x="436" y="30" width="115" height="33" rx="3" fill="#FFFFFF" stroke="#7FB0FF" stroke-width="1"/>
+    <text x="441" y="41" font-size="6.6" font-weight="800" fill="#14284B">16×2 LCD(PA·PC) · FND(PB·PG)</text>
+    <text x="441" y="51" font-size="6.1" fill="#475569">tpk_lcd8.h · T/C2 2ms 스캔</text>
+    <text x="441" y="59" font-size="6.1" fill="#2F6FDE" font-weight="700">W03:FALL!/03.F1 · DIR:N/n.119</text>
+
+    <rect x="436" y="68" width="115" height="34" rx="3" fill="#FFFFFF" stroke="#7FB0FF" stroke-width="1"/>
+    <text x="441" y="79" font-size="6.6" font-weight="800" fill="#14284B">8인 LED(PD) · 부저(PE3)</text>
+    <text x="441" y="89" font-size="6.1" fill="#475569">기본 W03(PD2) · TR5 Timer3</text>
+    <text x="441" y="98" font-size="6.1" fill="#2F6FDE" font-weight="700">X5로 8채널 전체 전환 가능</text>
+
+    <rect x="436" y="107" width="115" height="35" rx="3" fill="#FFFFFF" stroke="#7FB0FF" stroke-width="1"/>
+    <text x="441" y="118" font-size="6.5" font-weight="800" fill="#14284B">외부 DHT11(PF1) · 버튼(PE4~7)</text>
+    <text x="441" y="128" font-size="6.1" fill="#475569">Timer3 µs 캡처 · 외부 기준 HI</text>
+    <text x="441" y="137" font-size="6.0" fill="#475569">INT4~7: FND·작업자·음소거·이력</text>
+
+    <rect x="344" y="147" width="206" height="25" rx="3" fill="#E3EAF6" stroke="#9AA8BF" stroke-width="0.9"/>
+    <text x="349" y="158" font-size="7.0" font-weight="800" fill="#14284B">JTAG 보존(PF4~PF7) · EEPROM 상태 전이 자동 기록</text>
+    <text x="349" y="167" font-size="6.4" fill="#475569">Timer0(64Hz 점멸·골든타임) · Timer1(1ms) · PORTA 공용 충돌 해소</text>
+
+    <!-- Bottom PC Diagnostic Node -->
+    <line x1="113" y1="178" x2="113" y2="191" stroke="#2F6FDE" stroke-width="1.3" marker-end="url(#arrBlue)"/>
+    <rect x="48" y="192" width="464" height="32" rx="4" fill="#E3EAF6" stroke="#2F6FDE" stroke-width="1.1"/>
+    <text x="280" y="205" text-anchor="middle" font-size="7.8" font-weight="800" fill="#14284B">PC 실시간 회로 진단기 (USB/COM4 · SmartHelmet_CircuitTester.ps1)</text>
+    <text x="280" y="217" text-anchor="middle" font-size="6.8" fill="#475569">배선 단선·단락 실시간 탐지 · 100ms 센서 CSV 자동 저장 · 7채널 트리거 분석 그래프 생성</text>
+  </svg>
+                <div class="fig-cap">그림 2. 듀얼 MCU(Arduino Uno R3 ↔ ATmega128) 시스템 블록도 및 포트 무충돌 회로 구조</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sub-h">하드웨어 구성</div>
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th style="width:27%;">구성요소</th>
+                    <th style="width:39%;">역할</th>
+                    <th style="width:34%;">연결 핀 · 통신</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="b-navy">Arduino Uno R3</td>
+                    <td>헬멧 센서 계측 · 로컬 3종 경보 출력</td>
+                    <td>16MHz · D1(TX)/D4(RX) 9600bps</td>
+                  </tr>
+                  <tr>
+                    <td class="b-navy">HC-SR04 · 5방향 택트</td>
+                    <td>상단 낙하물(≤30cm/급접근) · 5방향 충격</td>
+                    <td>D2/D3 · D6~D10 (N/S/E/W/TOP)</td>
+                  </tr>
+                  <tr>
+                    <td class="b-navy">내 · 외부 DHT11</td>
+                    <td>두부·외기 온습도 및 체감온도 LUT 비교</td>
+                    <td>Uno A0(내부) · ATmega PF1(외부)</td>
+                  </tr>
+                  <tr>
+                    <td class="b-navy">ATmega128 (TPK-128)</td>
+                    <td>중앙 관제 · 우선순위 판정 · EEPROM 저장</td>
+                    <td>14.7456MHz · PE0/PE1 (UART0)</td>
+                  </tr>
+                  <tr>
+                    <td class="b-navy">LCD·LED·FND·부저·버튼</td>
+                    <td>상태 표시 · 8인(W03) 경보 · 음소거/이력</td>
+                    <td>PA/PC · PD · PB/PG · PE3 · PE4~7</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <div class="sub-h">소프트웨어 동작 흐름</div>
+              <div class="fig-box">
+                <svg viewBox="0 0 560 112" style="width:100%; height:auto; display:block; background:#FFFFFF;">
+    <defs>
+      <marker id="arrF" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" fill="#14284B"/>
+      </marker>
+    </defs>
+
+    <!-- Step 1 -->
+    <rect x="4" y="14" width="84" height="46" rx="4" fill="#E3EAF6" stroke="#14284B" stroke-width="1.1"/>
+    <text x="46" y="29" text-anchor="middle" font-size="7.4" font-weight="800" fill="#14284B">1. 부팅 자가진단</text>
+    <text x="46" y="40" text-anchor="middle" font-size="6.4" fill="#475569">LCD · FND · W1~W8</text>
+    <text x="46" y="50" text-anchor="middle" font-size="6.4" fill="#2F6FDE" font-weight="700">기본 W03 활성화</text>
+
+    <line x1="88" y1="37" x2="103" y2="37" stroke="#14284B" stroke-width="1.2" marker-end="url(#arrF)"/>
+
+    <!-- Step 2 -->
+    <rect x="105" y="14" width="114" height="46" rx="4" fill="#FFFFFF" stroke="#2F6FDE" stroke-width="1.2"/>
+    <text x="162" y="28" text-anchor="middle" font-size="7.4" font-weight="800" fill="#14284B">2. 비블로킹 주기 계측</text>
+    <text x="162" y="39" text-anchor="middle" font-size="6.4" fill="#475569">65ms 초음파 + c(T) 보정</text>
+    <text x="162" y="49" text-anchor="middle" font-size="6.4" fill="#475569">2.2s 내·외부 DHT11 LUT</text>
+
+    <line x1="219" y1="37" x2="234" y2="37" stroke="#14284B" stroke-width="1.2" marker-end="url(#arrF)"/>
+
+    <!-- Step 3: Priority Diamond/Decision Box -->
+    <rect x="236" y="6" width="142" height="64" rx="4" fill="#14284B"/>
+    <text x="307" y="19" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFFFFF">3. 위험 우선순위 판정</text>
+    <rect x="242" y="24" width="130" height="13" rx="2" fill="#2F6FDE"/>
+    <text x="307" y="33" text-anchor="middle" font-size="6.6" font-weight="700" fill="#FFFFFF">1순위 충격 (5방향) → 119 사이렌</text>
+    <rect x="242" y="39" width="130" height="13" rx="2" fill="#2F6FDE" opacity="0.82"/>
+    <text x="307" y="48" text-anchor="middle" font-size="6.6" font-weight="700" fill="#FFFFFF">2순위 낙하물 (≤30cm/급접근) → 3단 비프</text>
+    <rect x="242" y="54" width="130" height="13" rx="2" fill="#7FB0FF"/>
+    <text x="307" y="63" text-anchor="middle" font-size="6.6" font-weight="800" fill="#14284B">3순위 열사병 (≥36°C / +3°C) → 트릴</text>
+
+    <line x1="378" y1="37" x2="393" y2="37" stroke="#14284B" stroke-width="1.2" marker-end="url(#arrF)"/>
+
+    <!-- Step 4 -->
+    <rect x="395" y="14" width="82" height="46" rx="4" fill="#FFFFFF" stroke="#2F6FDE" stroke-width="1.2"/>
+    <text x="436" y="28" text-anchor="middle" font-size="7.4" font-weight="800" fill="#14284B">4. 양측 동시 경보</text>
+    <text x="436" y="39" text-anchor="middle" font-size="6.4" fill="#475569">LED · 3종 부저 · LCD</text>
+    <text x="436" y="49" text-anchor="middle" font-size="6.4" fill="#2F6FDE" font-weight="700">FND · EEPROM 기록</text>
+
+    <line x1="477" y1="37" x2="492" y2="37" stroke="#14284B" stroke-width="1.2" marker-end="url(#arrF)"/>
+
+    <!-- Step 5 -->
+    <rect x="494" y="14" width="62" height="46" rx="4" fill="#E3EAF6" stroke="#14284B" stroke-width="1.1"/>
+    <text x="525" y="28" text-anchor="middle" font-size="7.2" font-weight="800" fill="#14284B">5. 복귀</text>
+    <text x="525" y="39" text-anchor="middle" font-size="6.3" fill="#475569">X6 음소거</text>
+    <text x="525" y="49" text-anchor="middle" font-size="6.3" fill="#2F6FDE" font-weight="700">SAFE 복귀</text>
+
+    <!-- Loopback arrow -->
+    <path d="M525,60 L525,92 L162,92 L162,62" fill="none" stroke="#9AA8BF" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arrF)"/>
+    <rect x="242" y="83" width="204" height="16" rx="3" fill="#FFFFFF" stroke="#E3EAF6" stroke-width="0.9"/>
+    <text x="344" y="94" text-anchor="middle" font-size="6.6" font-weight="700" fill="#475569">해소 조건 미충족 시 경보 유지 · 해소 즉시 0.1s 내 정상 감시 루프 복귀</text>
+  </svg>
+                <div class="fig-cap">그림 3. 듀얼 MCU 비블로킹 동작 흐름도 및 위험 우선순위 판정</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sub-h">핵심 구현 기술</div>
+              <ul class="ul-tight">
+                <li><strong>다중 타이머·인터럽트 비블로킹:</strong> Timer0(64Hz 점멸·골든타임), Timer1(1ms), Timer2(2ms FND 스캔), Timer3(µs DHT 캡처·부저 주파수), USART0_RX 64B 링버퍼 및 INT4~7 외부 인터럽트로 블로킹 지연 제거</li>
+                <li><strong>신호 무결성 · 연산 최적화:</strong> 풀업 플로팅 검사+5µs 크로스토크 차단, 온도 보정 음속 <code>c(T)=331.3+0.606T</code>, 512B <code>PROGMEM</code> 16×16 체감온도 LUT로 8비트 MCU 부동소수점 부하 제거</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 참고문헌 및 자료 -->
+        <section class="sec">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-num">5</span>
+              <span class="sec-title">참고문헌 및 자료</span>
+            </div>
+            <span class="sec-sub">웹 3D CAD · 배선 시뮬레이터 QR</span>
+          </div>
+          <div class="sec-body">
+            <div class="ref-row">
+              <div class="ref-list">
+                [1] 김유신 (2026), "공기질 IoT 센서를 이용한 열사병 예방관제 시스템", 사물인터넷융복합논문지, Vol.12, No.1, pp.147–155.<br/>
+                [2] Stull, R. (2011), "Wet-Bulb Temperature from Relative Humidity and Air Temperature", J. Appl. Meteorol. Climatol., 50(11), pp.2267–2269.<br/>
+                [3] 강남대 임베디드시스템 강의자료 Ch2~13(tpk_lcd8.h), ATmega128·HC-SR04·DHT11·VL53L1X Datasheet, KOSHA 폭염 가이드.
+              </div>
+              <div class="qr-card">
+                <svg viewBox="0 0 37 37" width="64" height="64" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="37" height="37" fill="#FFFFFF"/><g fill="#14284B"><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="19" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="25" y="2" width="1" height="1"/><rect x="26" y="2" width="1" height="1"/><rect x="28" y="2" width="1" height="1"/><rect x="29" y="2" width="1" height="1"/><rect x="30" y="2" width="1" height="1"/><rect x="31" y="2" width="1" height="1"/><rect x="32" y="2" width="1" height="1"/><rect x="33" y="2" width="1" height="1"/><rect x="34" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="26" y="3" width="1" height="1"/><rect x="28" y="3" width="1" height="1"/><rect x="34" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="19" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="23" y="4" width="1" height="1"/><rect x="25" y="4" width="1" height="1"/><rect x="26" y="4" width="1" height="1"/><rect x="28" y="4" width="1" height="1"/><rect x="30" y="4" width="1" height="1"/><rect x="31" y="4" width="1" height="1"/><rect x="32" y="4" width="1" height="1"/><rect x="34" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="21" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="26" y="5" width="1" height="1"/><rect x="28" y="5" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="31" y="5" width="1" height="1"/><rect x="32" y="5" width="1" height="1"/><rect x="34" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/><rect x="30" y="6" width="1" height="1"/><rect x="31" y="6" width="1" height="1"/><rect x="32" y="6" width="1" height="1"/><rect x="34" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="20" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="34" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="26" y="8" width="1" height="1"/><rect x="28" y="8" width="1" height="1"/><rect x="29" y="8" width="1" height="1"/><rect x="30" y="8" width="1" height="1"/><rect x="31" y="8" width="1" height="1"/><rect x="32" y="8" width="1" height="1"/><rect x="33" y="8" width="1" height="1"/><rect x="34" y="8" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="27" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/><rect x="30" y="10" width="1" height="1"/><rect x="31" y="10" width="1" height="1"/><rect x="32" y="10" width="1" height="1"/><rect x="33" y="10" width="1" height="1"/><rect x="34" y="10" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/><rect x="28" y="11" width="1" height="1"/><rect x="29" y="11" width="1" height="1"/><rect x="32" y="11" width="1" height="1"/><rect x="33" y="11" width="1" height="1"/><rect x="34" y="11" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="22" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="31" y="12" width="1" height="1"/><rect x="33" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="26" y="13" width="1" height="1"/><rect x="27" y="13" width="1" height="1"/><rect x="28" y="13" width="1" height="1"/><rect x="29" y="13" width="1" height="1"/><rect x="32" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="25" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="30" y="14" width="1" height="1"/><rect x="31" y="14" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="25" y="15" width="1" height="1"/><rect x="28" y="15" width="1" height="1"/><rect x="29" y="15" width="1" height="1"/><rect x="33" y="15" width="1" height="1"/><rect x="34" y="15" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="5" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/><rect x="28" y="16" width="1" height="1"/><rect x="29" y="16" width="1" height="1"/><rect x="33" y="16" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/><rect x="29" y="17" width="1" height="1"/><rect x="32" y="17" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="27" y="18" width="1" height="1"/><rect x="30" y="18" width="1" height="1"/><rect x="33" y="18" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="24" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="27" y="19" width="1" height="1"/><rect x="28" y="19" width="1" height="1"/><rect x="29" y="19" width="1" height="1"/><rect x="31" y="19" width="1" height="1"/><rect x="33" y="19" width="1" height="1"/><rect x="34" y="19" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="5" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="31" y="20" width="1" height="1"/><rect x="33" y="20" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="10" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/><rect x="29" y="21" width="1" height="1"/><rect x="32" y="21" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="17" y="22" width="1" height="1"/><rect x="21" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="25" y="22" width="1" height="1"/><rect x="26" y="22" width="1" height="1"/><rect x="27" y="22" width="1" height="1"/><rect x="30" y="22" width="1" height="1"/><rect x="33" y="22" width="1" height="1"/><rect x="2" y="23" width="1" height="1"/><rect x="3" y="23" width="1" height="1"/><rect x="5" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="9" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/><rect x="28" y="23" width="1" height="1"/><rect x="29" y="23" width="1" height="1"/><rect x="31" y="23" width="1" height="1"/><rect x="33" y="23" width="1" height="1"/><rect x="34" y="23" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="9" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="31" y="24" width="1" height="1"/><rect x="33" y="24" width="1" height="1"/><rect x="2" y="25" width="1" height="1"/><rect x="4" y="25" width="1" height="1"/><rect x="7" y="25" width="1" height="1"/><rect x="10" y="25" width="1" height="1"/><rect x="12" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="22" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="28" y="25" width="1" height="1"/><rect x="29" y="25" width="1" height="1"/><rect x="31" y="25" width="1" height="1"/><rect x="32" y="25" width="1" height="1"/><rect x="2" y="26" width="1" height="1"/><rect x="4" y="26" width="1" height="1"/><rect x="5" y="26" width="1" height="1"/><rect x="8" y="26" width="1" height="1"/><rect x="11" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="13" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="24" y="26" width="1" height="1"/><rect x="26" y="26" width="1" height="1"/><rect x="27" y="26" width="1" height="1"/><rect x="28" y="26" width="1" height="1"/><rect x="29" y="26" width="1" height="1"/><rect x="30" y="26" width="1" height="1"/><rect x="34" y="26" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="12" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="19" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/><rect x="30" y="27" width="1" height="1"/><rect x="31" y="27" width="1" height="1"/><rect x="32" y="27" width="1" height="1"/><rect x="34" y="27" width="1" height="1"/><rect x="2" y="28" width="1" height="1"/><rect x="3" y="28" width="1" height="1"/><rect x="4" y="28" width="1" height="1"/><rect x="5" y="28" width="1" height="1"/><rect x="6" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="8" y="28" width="1" height="1"/><rect x="12" y="28" width="1" height="1"/><rect x="15" y="28" width="1" height="1"/><rect x="16" y="28" width="1" height="1"/><rect x="17" y="28" width="1" height="1"/><rect x="18" y="28" width="1" height="1"/><rect x="19" y="28" width="1" height="1"/><rect x="23" y="28" width="1" height="1"/><rect x="25" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="31" y="28" width="1" height="1"/><rect x="32" y="28" width="1" height="1"/><rect x="33" y="28" width="1" height="1"/><rect x="2" y="29" width="1" height="1"/><rect x="8" y="29" width="1" height="1"/><rect x="10" y="29" width="1" height="1"/><rect x="11" y="29" width="1" height="1"/><rect x="12" y="29" width="1" height="1"/><rect x="14" y="29" width="1" height="1"/><rect x="15" y="29" width="1" height="1"/><rect x="17" y="29" width="1" height="1"/><rect x="19" y="29" width="1" height="1"/><rect x="20" y="29" width="1" height="1"/><rect x="23" y="29" width="1" height="1"/><rect x="24" y="29" width="1" height="1"/><rect x="25" y="29" width="1" height="1"/><rect x="26" y="29" width="1" height="1"/><rect x="30" y="29" width="1" height="1"/><rect x="31" y="29" width="1" height="1"/><rect x="32" y="29" width="1" height="1"/><rect x="33" y="29" width="1" height="1"/><rect x="34" y="29" width="1" height="1"/><rect x="2" y="30" width="1" height="1"/><rect x="4" y="30" width="1" height="1"/><rect x="5" y="30" width="1" height="1"/><rect x="6" y="30" width="1" height="1"/><rect x="8" y="30" width="1" height="1"/><rect x="11" y="30" width="1" height="1"/><rect x="14" y="30" width="1" height="1"/><rect x="16" y="30" width="1" height="1"/><rect x="17" y="30" width="1" height="1"/><rect x="21" y="30" width="1" height="1"/><rect x="24" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="28" y="30" width="1" height="1"/><rect x="29" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="31" y="30" width="1" height="1"/><rect x="34" y="30" width="1" height="1"/><rect x="2" y="31" width="1" height="1"/><rect x="4" y="31" width="1" height="1"/><rect x="5" y="31" width="1" height="1"/><rect x="6" y="31" width="1" height="1"/><rect x="8" y="31" width="1" height="1"/><rect x="10" y="31" width="1" height="1"/><rect x="11" y="31" width="1" height="1"/><rect x="12" y="31" width="1" height="1"/><rect x="17" y="31" width="1" height="1"/><rect x="18" y="31" width="1" height="1"/><rect x="20" y="31" width="1" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="22" y="31" width="1" height="1"/><rect x="23" y="31" width="1" height="1"/><rect x="24" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="29" y="31" width="1" height="1"/><rect x="30" y="31" width="1" height="1"/><rect x="32" y="31" width="1" height="1"/><rect x="34" y="31" width="1" height="1"/><rect x="2" y="32" width="1" height="1"/><rect x="4" y="32" width="1" height="1"/><rect x="5" y="32" width="1" height="1"/><rect x="6" y="32" width="1" height="1"/><rect x="8" y="32" width="1" height="1"/><rect x="11" y="32" width="1" height="1"/><rect x="13" y="32" width="1" height="1"/><rect x="14" y="32" width="1" height="1"/><rect x="20" y="32" width="1" height="1"/><rect x="25" y="32" width="1" height="1"/><rect x="28" y="32" width="1" height="1"/><rect x="2" y="33" width="1" height="1"/><rect x="8" y="33" width="1" height="1"/><rect x="10" y="33" width="1" height="1"/><rect x="12" y="33" width="1" height="1"/><rect x="13" y="33" width="1" height="1"/><rect x="16" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="22" y="33" width="1" height="1"/><rect x="23" y="33" width="1" height="1"/><rect x="27" y="33" width="1" height="1"/><rect x="28" y="33" width="1" height="1"/><rect x="31" y="33" width="1" height="1"/><rect x="32" y="33" width="1" height="1"/><rect x="2" y="34" width="1" height="1"/><rect x="3" y="34" width="1" height="1"/><rect x="4" y="34" width="1" height="1"/><rect x="5" y="34" width="1" height="1"/><rect x="6" y="34" width="1" height="1"/><rect x="7" y="34" width="1" height="1"/><rect x="8" y="34" width="1" height="1"/><rect x="11" y="34" width="1" height="1"/><rect x="12" y="34" width="1" height="1"/><rect x="13" y="34" width="1" height="1"/><rect x="18" y="34" width="1" height="1"/><rect x="20" y="34" width="1" height="1"/><rect x="22" y="34" width="1" height="1"/><rect x="24" y="34" width="1" height="1"/><rect x="26" y="34" width="1" height="1"/><rect x="27" y="34" width="1" height="1"/><rect x="28" y="34" width="1" height="1"/><rect x="29" y="34" width="1" height="1"/><rect x="30" y="34" width="1" height="1"/><rect x="33" y="34" width="1" height="1"/></g></svg>
+                <div class="qr-lbl">웹 3D CAD · 시뮬레이터<br/>eric1013-pro.github.io</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: 3. 결과 및 문제점 해결 방법 / 4. 결론 및 향후 발전 방향 -->
+      <div class="col">
+        <!-- 3. 결과 및 문제점 해결 방법 -->
+        <section class="sec sec-grow">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-num">3</span>
+              <span class="sec-title">결과 및 문제점 해결 방법</span>
+            </div>
+            <span class="sec-sub">실물 통합 시연 · 정량 데이터 분석 · 트러블슈팅</span>
+          </div>
+          <div class="sec-body">
+            <div>
+              <div class="sub-h">
+                <span>실험 환경 및 결과</span>
+                <span class="video-cue">▶ 영상 Slide 3~6 (물체 · 충격 · 체온 시연)</span>
+              </div>
+              <p class="p-txt">2026.12.03 실물 Uno–ATmega128(ISP 분리) 연동 및 PC 실시간 진단기로 개선 전(N=12,192)·후(N=7,644) 비교 및 최종 4분 연속 통합 실측(N=1,664)을 수행해 3대 위험의 무간섭 분리 검출을 입증하였다 (그림 4, 5).</p>
+            </div>
+
+            <!-- Fig 4 + Fig 5 -->
+            <div class="split-2">
+              <div class="fig-box">
+                <div class="photo-pair">
+                  <div class="photo-item tall">
+                    <img src="assets/optimized/fig4_system_live.jpg" alt="통합 실물 동작" />
+                    <span class="photo-tag">통합 실물·진단기(C178)</span>
+                  </div>
+                  <div class="photo-item tall">
+                    <img src="assets/optimized/fig4_fall_demo.jpg" alt="낙하물 경보 시연" />
+                    <span class="photo-tag">LCD W03:FALL! 021cm</span>
+                  </div>
+                </div>
+                <div class="fig-cap">그림 4. 완성 시스템 통합 동작 및 낙하물 경보 실물 시연</div>
+              </div>
+
+              <div class="fig-box">
+                <svg viewBox="0 0 395 205" style="width:100%; height:auto; display:block; background:#FFFFFF;">
+    <!-- Plot border (left & bottom only) -->
+    <text x="30" y="155.5" text-anchor="end" font-size="7.5" fill="#475569">0</text><text x="367" y="155.5" text-anchor="start" font-size="7.5" fill="#475569">15</text><line x1="34" y1="119.3" x2="363" y2="119.3" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="30" y="121.8" text-anchor="end" font-size="7.5" fill="#475569">50</text><text x="367" y="121.8" text-anchor="start" font-size="7.5" fill="#475569">23</text><line x1="34" y1="85.5" x2="363" y2="85.5" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="30" y="88.0" text-anchor="end" font-size="7.5" fill="#475569">100</text><text x="367" y="88.0" text-anchor="start" font-size="7.5" fill="#475569">30</text><line x1="34" y1="51.8" x2="363" y2="51.8" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="30" y="54.3" text-anchor="end" font-size="7.5" fill="#475569">150</text><text x="367" y="54.3" text-anchor="start" font-size="7.5" fill="#475569">38</text><line x1="34" y1="18.0" x2="363" y2="18.0" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="30" y="20.5" text-anchor="end" font-size="7.5" fill="#475569">200</text><text x="367" y="20.5" text-anchor="start" font-size="7.5" fill="#475569">45</text>
+    <line x1="34" y1="18" x2="34" y2="153" stroke="#9AA8BF" stroke-width="1"/>
+    <line x1="34" y1="153" x2="363" y2="153" stroke="#9AA8BF" stroke-width="1"/>
+    <line x1="363" y1="18" x2="363" y2="153" stroke="#CBD5E1" stroke-width="0.8"/>
+
+    <!-- Threshold dashed lines -->
+    <line x1="34" y1="132.8" x2="363" y2="132.8" stroke="#14284B" stroke-width="1" stroke-dasharray="3.5,2.5"/>
+    <text x="37" y="129.8" font-size="7" font-weight="700" fill="#14284B" style="paint-order:stroke; stroke:#FFFFFF; stroke-width:2.5px;">낙하 임계 30 cm</text>
+
+    <line x1="34" y1="58.5" x2="363" y2="58.5" stroke="#7FB0FF" stroke-width="1" stroke-dasharray="2.5,2"/>
+    <text x="360" y="55.5" text-anchor="end" font-size="7" font-weight="700" fill="#14284B" style="paint-order:stroke; stroke:#FFFFFF; stroke-width:2.5px;">열사병 기준 36.0°C</text>
+
+    <!-- Data series -->
+    <polyline fill="none" stroke="#7FB0FF" stroke-width="1.4" points="34.5,112.5 36.0,112.5 37.3,112.5 38.7,112.5 40.1,112.5 40.9,112.5 41.0,112.5 41.3,112.5 41.5,112.5 42.8,112.5 44.3,112.5 45.8,112.5 46.9,112.5 47.9,38.7 48.0,38.7 48.2,38.7 48.4,38.7 48.6,38.7 48.9,38.7 49.0,38.7 49.1,38.7 49.5,38.7 49.6,38.7 49.8,38.7 50.0,38.7 50.2,38.7 50.4,38.7 50.6,38.7 50.9,38.7 51.0,38.7 51.1,38.7 51.4,38.7 51.7,38.7 51.7,38.7 51.9,38.7 52.2,38.7 52.3,38.7 52.6,38.7 52.7,38.7 53.0,38.7 53.1,38.7 53.4,38.7 53.6,38.7 53.7,38.7 54.0,38.7 54.1,38.7 54.4,38.7 54.5,38.7 54.8,38.7 54.9,38.7 55.2,38.7 55.3,38.7 55.5,38.7 55.7,38.7 55.9,38.7 56.1,38.7 56.4,38.7 56.5,112.5 56.7,112.5 57.6,112.5 57.9,112.5 58.1,112.5 58.3,112.5 59.1,112.5 59.5,112.5 59.6,112.5 59.9,112.5 60.1,112.5 60.3,112.5 60.5,112.5 60.6,112.5 60.9,112.5 61.0,112.5 61.3,112.5 61.5,112.5 61.7,112.5 61.9,112.5 62.0,112.5 62.3,112.5 62.4,112.5 62.7,112.5 62.8,112.5 63.0,112.5 63.5,112.5 63.5,112.5 63.6,112.5 64.3,112.5 64.4,112.5 64.9,112.5 65.0,112.5 65.2,112.5 65.8,112.5 66.3,112.5 66.8,112.5 67.0,112.5 67.3,112.5 67.6,112.5 67.8,112.5 68.6,112.5 69.4,112.5 70.2,112.5 70.4,112.5 70.5,112.5 71.1,112.5 71.6,112.5 72.0,112.5 72.2,112.5 72.3,112.5 72.6,112.5 72.7,112.5 73.0,112.5 73.4,112.5 73.6,112.5 74.0,112.5 74.1,112.5 74.4,112.5 74.5,112.5 74.8,112.5 75.3,112.5 75.7,112.5 76.2,112.5 77.3,112.5 77.4,112.5 77.8,112.5 77.9,112.5 78.0,112.5 78.3,112.5 78.4,112.5 78.7,112.5 78.9,112.5 79.1,112.5 79.3,112.5 79.6,112.5 80.0,112.5 80.4,112.5 81.7,112.5 82.2,38.7 82.3,38.7 82.4,38.7 82.7,38.7 82.9,38.7 83.0,38.7 83.3,38.7 83.5,38.7 83.6,38.7 83.9,38.7 84.0,38.7 84.3,38.7 84.5,38.7 84.6,38.7 84.9,38.7 85.0,38.7 85.3,38.7 85.5,38.7 85.6,38.7 85.9,38.7 86.1,38.7 86.2,38.7 86.5,38.7 86.6,38.7 86.9,38.7 87.2,38.7 87.3,38.7 87.4,38.7 87.6,38.7 87.9,38.7 88.0,38.7 88.2,38.7 88.5,38.7 88.6,38.7 88.9,38.7 89.0,38.7 89.3,38.7 89.4,38.7 89.6,38.7 89.8,38.7 90.0,38.7 90.2,38.7 90.5,38.7 90.6,38.7 90.9,38.7 91.4,112.5 93.1,112.5 94.2,112.5 95.7,112.5 97.0,112.5 98.5,112.5 99.9,112.5 101.2,112.5 102.6,112.5 103.9,112.5 105.4,112.5 106.8,112.5 107.4,112.5 107.6,112.5 107.7,112.5 108.1,112.5 109.6,112.5 110.9,112.5 111.4,112.5 112.3,112.5 112.6,112.5 113.0,112.5 113.2,112.5 113.3,112.5 113.5,112.5 113.8,112.5 114.0,112.5 114.1,112.5 114.2,112.5 114.5,112.5 115.1,112.5 116.7,112.5 116.7,112.5 117.0,112.5 118.0,112.5 118.5,112.5 118.6,112.5 118.9,112.5 119.0,112.5 119.3,112.5 120.6,112.5 120.8,112.5 121.0,112.5 121.2,112.5 121.5,112.5 121.6,112.5 121.7,112.5 122.0,112.5 122.3,112.5 122.6,112.5 122.6,112.5 122.8,112.5 123.1,112.5 123.2,112.5 123.4,112.5 123.6,112.5 123.8,112.5 124.0,112.5 124.2,112.5 124.5,112.5 124.7,112.5 124.8,112.5 125.0,112.5 125.2,112.5 125.4,112.5 125.5,112.5 125.9,112.5 126.0,112.5 126.1,112.5 127.6,112.5 128.2,112.5 129.1,112.5 130.5,112.5 131.7,112.5 133.2,112.5 134.5,112.5 136.0,112.5 137.3,112.5 138.4,112.5 138.7,112.5 140.3,116.5 141.5,116.5 142.1,38.7 142.4,38.7 142.5,38.7 142.6,38.7 143.0,38.7 143.1,38.7 143.2,38.7 143.5,38.7 143.7,38.7 144.0,38.7 144.1,38.7 144.3,38.7 144.5,38.7 144.7,38.7 145.0,38.7 145.1,38.7 145.3,38.7 145.5,38.7 145.7,38.7 146.3,38.7 146.3,38.7 146.3,38.7 146.5,38.7 146.7,38.7 147.0,38.7 147.1,38.7 147.3,38.7 147.4,38.7 147.7,38.7 148.0,38.7 148.1,38.7 148.2,38.7 148.5,38.7 148.6,38.7 148.9,38.7 149.0,38.7 149.3,38.7 149.5,38.7 149.6,38.7 150.0,38.7 150.0,38.7 150.3,38.7 150.5,38.7 150.6,38.7 150.9,38.7 151.3,112.5 152.6,116.5 154.1,116.5 155.2,116.5 155.4,116.5 156.0,116.5 158.5,116.5 158.5,116.5 158.5,116.5 158.5,116.5 159.1,116.5 159.7,116.5 160.9,116.5 161.6,116.5 162.4,116.5 163.1,116.5 163.7,116.5 163.7,116.5 164.3,116.5 164.7,116.5 164.9,116.5 165.2,116.5 166.6,116.5 167.9,116.5 169.0,116.5 169.3,116.5 170.4,116.5 170.6,116.5 171.6,116.5 172.0,116.5 172.3,116.5 172.7,116.5 173.5,116.5 174.8,116.5 175.0,116.5 175.7,116.5 176.3,116.5 177.5,116.5 179.0,116.5 180.4,116.5 181.8,116.5 183.2,116.5 183.8,116.5 184.6,116.5 185.9,116.5 187.6,116.5 188.7,116.5 190.1,116.5 191.5,116.5 192.9,116.5 194.3,116.5 195.6,116.5 197.0,116.5 198.5,116.5 199.8,116.5 201.2,116.5 201.6,116.5 202.6,116.5 202.8,116.5 203.4,116.5 203.8,116.5 204.0,116.5 205.0,116.5 205.3,116.5 205.6,116.5 206.5,116.5 206.8,116.5 207.0,116.5 207.3,116.5 207.6,116.5 207.7,116.5 208.2,116.5 209.5,116.5 211.2,116.5 212.3,116.5 213.7,116.5 215.1,116.5 216.4,116.5 217.9,116.5 219.3,116.5 220.7,116.5 222.0,116.5 223.4,116.5 225.0,116.5 226.2,116.5 227.6,116.5 229.0,116.5 229.8,116.5 230.3,116.5 230.6,116.5 231.1,116.5 231.4,116.5 231.5,116.5 231.8,116.5 233.2,116.5 233.7,116.5 233.9,116.5 234.5,116.5 235.9,116.5 237.4,116.5 238.7,116.5 239.1,116.5 239.8,116.5 240.1,116.5 240.9,116.5 241.3,116.5 241.4,116.5 242.3,116.5 242.5,116.5 242.9,116.5 244.3,116.5 244.8,116.5 245.1,116.5 245.2,116.5 245.5,116.5 245.6,116.5 246.0,116.5 246.8,116.5 247.0,116.5 248.4,116.5 249.9,116.5 251.2,116.5 251.8,116.5 252.7,116.5 253.8,116.5 254.0,116.5 254.4,116.5 255.4,116.5 255.5,116.5 256.8,116.5 258.4,116.5 259.6,116.5 261.0,116.5 262.3,116.5 263.8,116.5 265.2,116.5 266.5,116.5 267.9,116.5 269.3,116.5 270.6,116.5 272.2,116.5 273.4,116.5 274.8,116.5 276.2,116.5 277.6,116.5 279.0,116.5 280.3,116.5 282.0,116.5 283.2,116.5 284.6,116.5 286.0,116.5 287.3,116.5 288.7,116.5 290.2,116.5 291.4,116.5 292.9,116.5 294.3,116.5 295.7,116.5 297.0,116.5 298.5,116.5 299.9,116.5 301.2,116.5 302.5,116.5 304.1,116.5 305.5,116.5 306.7,116.5 308.2,116.5 309.6,116.5 310.9,116.5 312.4,116.5 313.7,116.5 315.0,116.5 316.5,116.5 317.9,116.5 319.3,116.5 320.6,116.5 322.0,116.5 323.4,116.5 324.9,116.5 326.3,116.5 327.6,116.5 328.9,116.5 330.4,116.5 331.8,116.5 333.1,116.5 334.5,116.5 335.8,116.5 337.3,116.5 338.6,116.5 340.1,116.5 341.5,116.5 342.8,116.5 344.2,116.5 345.6,116.5 347.0,116.5 348.3,116.5 349.7,116.5 351.2,116.5 352.5,116.5 354.0,116.5 355.4,116.5 356.7,116.5 358.1,116.5 359.5,116.5 360.9,116.5 362.2,116.5 363.0,116.5"/>
+    <polyline fill="none" stroke="#2F6FDE" stroke-width="1.3" points="34.0,122.6 34.5,32.8 36.0,32.8 37.3,32.8 38.7,33.5 40.1,33.5 40.9,102.4 41.0,101.7 41.3,103.7 41.5,101.7 42.8,32.2 44.3,32.8 45.8,32.8 46.9,32.8 47.9,38.9 48.0,32.2 48.2,39.6 48.4,39.6 48.6,40.3 48.9,38.9 49.0,33.5 49.1,38.9 49.5,41.0 49.6,39.6 49.8,38.9 50.0,86.8 50.2,38.9 50.4,40.3 50.6,38.9 50.9,38.9 51.0,33.5 51.1,38.3 51.4,41.0 51.7,38.9 51.7,40.3 51.9,32.8 52.2,39.6 52.3,40.3 52.6,38.9 52.7,39.6 53.0,87.5 53.1,97.0 53.4,94.3 53.6,95.0 53.7,96.3 54.0,39.6 54.1,95.0 54.4,39.6 54.5,98.3 54.8,99.0 54.9,97.0 55.2,38.9 55.3,96.3 55.5,100.3 55.7,32.2 55.9,33.5 56.1,38.9 56.4,38.9 56.5,92.3 56.7,33.5 57.6,95.6 57.9,91.6 58.1,33.5 58.3,93.6 59.1,94.3 59.5,95.0 59.6,95.6 59.9,92.9 60.1,96.3 60.3,95.6 60.5,95.0 60.6,95.0 60.9,94.3 61.0,95.0 61.3,92.9 61.5,92.3 61.7,94.3 61.9,94.3 62.0,96.3 62.3,92.9 62.4,92.3 62.7,97.0 62.8,95.6 63.0,96.3 63.5,95.6 63.5,92.3 63.6,95.6 64.3,95.6 64.4,95.6 64.9,93.6 65.0,95.0 65.2,91.6 65.8,93.6 66.3,92.3 66.8,93.6 67.0,95.6 67.3,92.9 67.6,92.9 67.8,32.8 68.6,90.9 69.4,94.3 70.2,93.6 70.4,96.3 70.5,97.7 71.1,95.0 71.6,93.6 72.0,97.7 72.2,95.6 72.3,97.0 72.6,95.0 72.7,90.9 73.0,94.3 73.4,94.3 73.6,97.7 74.0,96.3 74.1,97.0 74.4,97.0 74.5,98.3 74.8,37.6 75.3,95.0 75.7,95.6 76.2,91.6 77.3,95.0 77.4,90.9 77.8,95.6 77.9,99.7 78.0,99.0 78.3,103.0 78.4,99.7 78.7,97.7 78.9,101.7 79.1,99.0 79.3,103.7 79.6,100.3 80.0,100.3 80.4,38.3 81.7,31.5 82.2,38.3 82.3,32.8 82.4,32.8 82.7,37.6 82.9,32.8 83.0,37.6 83.3,37.6 83.5,32.8 83.6,39.6 83.9,40.3 84.0,38.9 84.3,40.3 84.5,32.8 84.6,39.6 84.9,39.6 85.0,39.6 85.3,38.3 85.5,32.8 85.6,39.6 85.9,38.3 86.1,39.6 86.2,39.6 86.5,32.8 86.6,38.3 86.9,38.9 87.2,39.6 87.3,38.9 87.4,39.6 87.6,38.3 87.9,40.3 88.0,39.6 88.2,38.9 88.5,40.3 88.6,38.9 88.9,38.9 89.0,38.9 89.3,33.5 89.4,33.5 89.6,39.6 89.8,41.0 90.0,38.9 90.2,32.8 90.5,40.3 90.6,40.3 90.9,38.9 91.4,32.8 93.1,33.5 94.2,32.8 95.7,33.5 97.0,32.8 98.5,32.8 99.9,33.5 101.2,33.5 102.6,34.2 103.9,34.2 105.4,33.5 106.8,32.8 107.4,132.8 107.6,131.4 107.7,134.8 108.1,134.1 109.6,38.9 110.9,33.5 111.4,128.0 112.3,37.6 112.6,106.4 113.0,99.0 113.2,103.0 113.3,103.0 113.5,105.8 113.8,101.7 114.0,102.4 114.1,103.0 114.2,101.7 114.5,104.4 115.1,105.1 116.7,34.2 116.7,104.4 117.0,104.4 118.0,32.8 118.5,133.4 118.6,130.7 118.9,132.1 119.0,132.8 119.3,37.6 120.6,32.8 120.8,140.2 121.0,134.8 121.2,136.8 121.5,90.9 121.6,137.5 121.7,132.1 122.0,136.8 122.3,134.8 122.6,101.7 122.6,133.4 122.8,132.8 123.1,133.4 123.2,102.4 123.4,134.8 123.6,135.4 123.8,134.8 124.0,135.4 124.2,136.8 124.5,136.1 124.7,136.1 124.8,136.8 125.0,136.8 125.2,136.1 125.4,136.8 125.5,136.1 125.9,136.1 126.0,136.1 126.1,134.1 127.6,33.5 128.2,105.1 129.1,32.2 130.5,36.9 131.7,38.3 133.2,32.8 134.5,32.8 136.0,32.8 137.3,33.5 138.4,90.9 138.7,33.5 140.3,32.8 141.5,32.2 142.1,33.5 142.4,38.9 142.5,33.5 142.6,37.6 143.0,41.0 143.1,40.3 143.2,40.3 143.5,34.2 143.7,38.9 144.0,40.3 144.1,38.9 144.3,40.3 144.5,33.5 144.7,40.3 145.0,40.3 145.1,38.9 145.3,40.3 145.5,33.5 145.7,40.3 146.3,39.6 146.3,39.6 146.3,39.6 146.5,38.9 146.7,39.6 147.0,99.0 147.1,41.0 147.3,95.6 147.4,97.7 147.7,97.0 148.0,41.0 148.1,41.0 148.2,38.9 148.5,34.2 148.6,39.6 148.9,38.3 149.0,39.6 149.3,39.6 149.5,99.7 149.6,38.9 150.0,39.6 150.0,38.9 150.3,39.6 150.5,38.9 150.6,38.9 150.9,40.3 151.3,32.8 152.6,33.5 154.1,32.8 155.2,89.6 155.4,33.5 156.0,95.6 158.5,92.3 158.5,101.7 158.5,94.3 158.5,33.5 159.1,99.0 159.7,32.8 160.9,32.8 161.6,94.3 162.4,32.8 163.1,97.7 163.7,99.7 163.7,33.5 164.3,101.7 164.7,101.7 164.9,101.7 165.2,33.5 166.6,32.8 167.9,98.3 169.0,97.7 169.3,33.5 170.4,98.3 170.6,33.5 171.6,93.6 172.0,93.6 172.3,95.0 172.7,89.6 173.5,33.5 174.8,33.5 175.0,90.2 175.7,94.3 176.3,33.5 177.5,34.2 179.0,32.8 180.4,32.8 181.8,32.2 183.2,90.9 183.8,91.6 184.6,32.2 185.9,32.8 187.6,33.5 188.7,33.5 190.1,32.8 191.5,33.5 192.9,32.8 194.3,32.2 195.6,32.2 197.0,32.8 198.5,32.2 199.8,33.5 201.2,32.8 201.6,90.9 202.6,97.7 202.8,93.6 203.4,97.7 203.8,95.6 204.0,32.8 205.0,95.6 205.3,37.6 205.6,90.2 206.5,97.0 206.8,93.6 207.0,93.6 207.3,91.6 207.6,96.3 207.7,91.6 208.2,33.5 209.5,38.3 211.2,37.6 212.3,33.5 213.7,33.5 215.1,32.8 216.4,32.8 217.9,32.8 219.3,32.2 220.7,32.2 222.0,34.2 223.4,33.5 225.0,33.5 226.2,88.2 227.6,33.5 229.0,33.5 229.8,97.7 230.3,97.0 230.6,90.2 231.1,92.9 231.4,95.6 231.5,95.6 231.8,34.2 233.2,37.6 233.7,88.9 233.9,96.3 234.5,32.8 235.9,37.6 237.4,34.2 238.7,34.2 239.1,90.9 239.8,89.6 240.1,96.3 240.9,97.0 241.3,96.3 241.4,32.8 242.3,96.3 242.5,93.6 242.9,38.3 244.3,33.5 244.8,97.0 245.1,95.6 245.2,94.3 245.5,97.0 245.6,99.0 246.0,91.6 246.8,90.9 247.0,96.3 248.4,32.2 249.9,32.8 251.2,32.8 251.8,89.6 252.7,34.2 253.8,91.6 254.0,33.5 254.4,91.6 255.4,32.8 255.5,99.0 256.8,32.2 258.4,32.2 259.6,32.8 261.0,32.8 262.3,33.5 263.8,33.5 265.2,33.5 266.5,33.5 267.9,32.2 269.3,32.8 270.6,32.8 272.2,33.5 273.4,33.5 274.8,33.5 276.2,32.8 277.6,32.8 279.0,34.2 280.3,33.5 282.0,32.8 283.2,33.5 284.6,32.2 286.0,32.8 287.3,32.8 288.7,33.5 290.2,34.2 291.4,33.5 292.9,33.5 294.3,32.8 295.7,34.2 297.0,32.8 298.5,33.5 299.9,33.5 301.2,33.5 302.5,32.8 304.1,33.5 305.5,32.8 306.7,32.2 308.2,32.8 309.6,33.5 310.9,33.5 312.4,32.8 313.7,34.9 315.0,33.5 316.5,32.8 317.9,32.8 319.3,32.8 320.6,34.2 322.0,34.9 323.4,33.5 324.9,32.8 326.3,33.5 327.6,34.2 328.9,33.5 330.4,32.8 331.8,32.8 333.1,32.8 334.5,33.5 335.8,32.8 337.3,32.8 338.6,32.8 340.1,33.5 341.5,33.5 342.8,32.8 344.2,33.5 345.6,34.2 347.0,32.8 348.3,33.5 349.7,33.5 351.2,32.8 352.5,33.5 354.0,32.8 355.4,33.5 356.7,33.5 358.1,33.5 359.5,33.5 360.9,32.8 362.2,32.8 363.0,33.5"/>
+
+    <!-- Axis titles -->
+    <text x="8" y="85.5" transform="rotate(-90 8 85.5)" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14284B">초음파 거리 (cm)</text>
+    <text x="388" y="85.5" transform="rotate(90 388 85.5)" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14284B">체감온도 (°C)</text>
+
+    <!-- Inside top-left legend (no border) -->
+    <line x1="40" y1="8" x2="52" y2="8" stroke="#2F6FDE" stroke-width="1.8"/>
+    <text x="55" y="10.5" font-size="7.2" fill="#14284B" font-weight="700">상단 거리 (cm)</text>
+    <line x1="116" y1="8" x2="128" y2="8" stroke="#7FB0FF" stroke-width="1.8"/>
+    <text x="131" y="10.5" font-size="7.2" fill="#14284B" font-weight="700">내부 체감온도 (°C)</text>
+    <text x="363" y="10.5" text-anchor="end" font-size="7" fill="#475569">정상 연결 1,664/1,664 (100%)</text>
+
+    <!-- X-axis time ticks -->
+    <text x="34" y="162" text-anchor="start" font-size="7" fill="#475569">0 s (14:36:17)</text>
+    <text x="198.5" y="162" text-anchor="middle" font-size="7" fill="#475569">84 s</text>
+    <text x="363" y="162" text-anchor="end" font-size="7" fill="#475569">168 s (14:39:04)</text>
+
+    <!-- 3-Channel Trigger Timeline -->
+    <rect x="34" y="169" width="329" height="7" rx="1.2" fill="#E3EAF6" opacity="0.55"/>
+    <rect x="34" y="179" width="329" height="7" rx="1.2" fill="#E3EAF6" opacity="0.55"/>
+    <rect x="34" y="189" width="329" height="7" rx="1.2" fill="#E3EAF6" opacity="0.55"/>
+    <rect x="34.0" y="169" width="2.5" height="7" rx="1.2" fill="#2F6FDE"/><rect x="70.2" y="169" width="13.1" height="7" rx="1.2" fill="#2F6FDE"/><rect x="107.7" y="169" width="24.5" height="7" rx="1.2" fill="#2F6FDE"/><rect x="202.6" y="169" width="10.9" height="7" rx="1.2" fill="#2F6FDE"/><rect x="229.8" y="169" width="9.6" height="7" rx="1.2" fill="#2F6FDE"/><rect x="240.1" y="169" width="7.9" height="7" rx="1.2" fill="#2F6FDE"/>
+    <rect x="47.9" y="179" width="8.6" height="7" rx="1.2" fill="#7FB0FF"/><rect x="82.2" y="179" width="8.8" height="7" rx="1.2" fill="#7FB0FF"/><rect x="142.1" y="179" width="8.9" height="7" rx="1.2" fill="#7FB0FF"/>
+    <rect x="34.0" y="189" width="3.5" height="7" rx="1" fill="#14284B"/>
+
+    <text x="30" y="175" text-anchor="end" font-size="6.8" font-weight="700" fill="#2F6FDE">FALL</text>
+    <text x="30" y="185" text-anchor="end" font-size="6.8" font-weight="700" fill="#14284B">HEAT</text>
+    <text x="30" y="195" text-anchor="end" font-size="6.8" font-weight="700" fill="#14284B">119</text>
+
+    <text x="366" y="175" font-size="6.8" font-weight="700" fill="#14284B">6회</text>
+    <text x="366" y="185" font-size="6.8" font-weight="700" fill="#14284B">3회</text>
+    <text x="366" y="195" font-size="6.8" font-weight="700" fill="#14284B">1회</text>
+  </svg>
+                <div class="fig-cap">그림 5. 4분 연속 실측 센서 및 3대 위험 트리거 (N=1,664)</div>
+              </div>
+            </div>
+
+            <!-- 3-Hazard Experimental Summary Strip -->
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2mm;">
+              <div class="info-pill-box" style="border-left:0.8mm solid #2F6FDE;">
+                <div style="font-size:7.3pt; font-weight:800; color:#14284B;">낙하물 경보 (FALL)</div>
+                <div style="font-size:7.0pt; color:#475569; margin-top:0.5mm;"><strong style="color:#2F6FDE;">6회</strong> 발동 · 누적 33.7 s · 최소 27 cm<br/>W03:FALL! · 03.F1 · 3단 비프</div>
+              </div>
+              <div class="info-pill-box" style="border-left:0.8mm solid #7FB0FF;">
+                <div style="font-size:7.3pt; font-weight:800; color:#14284B;">열사병 경보 (HEAT)</div>
+                <div style="font-size:7.0pt; color:#475569; margin-top:0.5mm;"><strong style="color:#2F6FDE;">3회</strong> 발동 · 누적 13.6 s · 최대 40.4°C<br/>36.0°C 초과 즉시 고주파 트릴</div>
+              </div>
+              <div class="info-pill-box" style="border-left:0.8mm solid #14284B;">
+                <div style="font-size:7.3pt; font-weight:800; color:#14284B;">5방향 충격 (119)</div>
+                <div style="font-size:7.0pt; color:#475569; margin-top:0.5mm;"><strong style="color:#2F6FDE;">1회</strong> 북쪽(N·D6) · 채널 간섭 0건<br/>DIR:N · n.119 · 119 사이렌 출력</div>
+              </div>
+            </div>
+
+            <!-- Fig 6 + Fig 7 + Hero Metric Callout -->
+            <div class="analysis-row">
+              <div class="fig-box">
+                <svg viewBox="0 0 250 148" style="width:100%; height:auto; display:block; background:#FFFFFF;">
+    <text x="30" y="124.5" text-anchor="end" font-size="7.5" fill="#475569">0.0</text><line x1="34" y1="102.0" x2="240" y2="102.0" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="30" y="104.5" text-anchor="end" font-size="7.5" fill="#475569">0.5</text><line x1="34" y1="82.0" x2="240" y2="82.0" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="30" y="84.5" text-anchor="end" font-size="7.5" fill="#475569">1.0</text><line x1="34" y1="62.0" x2="240" y2="62.0" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="30" y="64.5" text-anchor="end" font-size="7.5" fill="#475569">1.5</text><line x1="34" y1="42.0" x2="240" y2="42.0" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="30" y="44.5" text-anchor="end" font-size="7.5" fill="#475569">2.0</text><line x1="34" y1="22.0" x2="240" y2="22.0" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="30" y="24.5" text-anchor="end" font-size="7.5" fill="#475569">2.5</text>
+    <line x1="34" y1="18" x2="34" y2="122" stroke="#9AA8BF" stroke-width="1"/>
+    <line x1="34" y1="122" x2="240" y2="122" stroke="#9AA8BF" stroke-width="1"/>
+
+    <!-- Target 1.0% reference -->
+    <line x1="34" y1="82.0" x2="240" y2="82.0" stroke="#14284B" stroke-width="1" stroke-dasharray="3.5,2.5"/>
+    <text x="238" y="79.0" text-anchor="end" font-size="6.8" font-weight="700" fill="#14284B" style="paint-order:stroke; stroke:#FFFFFF; stroke-width:2.5px;">목표 기준 1.0%</text>
+
+    <polyline fill="none" stroke="#9AA8BF" stroke-width="1.8" points="34.0,72.7 56.9,95.6 79.8,82.8 102.7,80.8 125.6,84.6 148.4,28.6 171.3,99.9"/>
+    <polyline fill="none" stroke="#9AA8BF" stroke-width="1.8" points="217.1,68.0 240.0,68.6"/>
+    <polyline fill="none" stroke="#2F6FDE" stroke-width="2.1" points="34.0,34.9 56.9,101.0 79.8,104.5 102.7,104.9 125.6,103.1 148.4,103.8 171.3,102.9 194.2,101.5 217.1,103.2 240.0,102.7"/>
+    <circle cx="34.0" cy="72.7" r="2.6" fill="#9AA8BF"/><circle cx="56.9" cy="95.6" r="2.6" fill="#9AA8BF"/><circle cx="79.8" cy="82.8" r="2.6" fill="#9AA8BF"/><circle cx="102.7" cy="80.8" r="2.6" fill="#9AA8BF"/><circle cx="125.6" cy="84.6" r="2.6" fill="#9AA8BF"/><circle cx="148.4" cy="28.6" r="2.6" fill="#9AA8BF"/><circle cx="171.3" cy="99.9" r="2.6" fill="#9AA8BF"/><text x="194.2" y="36.0" text-anchor="middle" font-size="6.8" font-weight="700" fill="#9AA8BF">구간8 단선</text><line x1="194.2" y1="39" x2="194.2" y2="122" stroke="#9AA8BF" stroke-width="0.8" stroke-dasharray="2,2"/><circle cx="217.1" cy="68.0" r="2.6" fill="#9AA8BF"/><circle cx="240.0" cy="68.6" r="2.6" fill="#9AA8BF"/>
+    <circle cx="34.0" cy="34.9" r="2.7" fill="#2F6FDE"/><circle cx="56.9" cy="101.0" r="2.7" fill="#2F6FDE"/><circle cx="79.8" cy="104.5" r="2.7" fill="#2F6FDE"/><circle cx="102.7" cy="104.9" r="2.7" fill="#2F6FDE"/><circle cx="125.6" cy="103.1" r="2.7" fill="#2F6FDE"/><circle cx="148.4" cy="103.8" r="2.7" fill="#2F6FDE"/><circle cx="171.3" cy="102.9" r="2.7" fill="#2F6FDE"/><circle cx="194.2" cy="101.5" r="2.7" fill="#2F6FDE"/><circle cx="217.1" cy="103.2" r="2.7" fill="#2F6FDE"/><circle cx="240.0" cy="102.7" r="2.7" fill="#2F6FDE"/>
+
+    <!-- Legend top-left inside -->
+    <line x1="38" y1="8" x2="50" y2="8" stroke="#9AA8BF" stroke-width="2"/>
+    <circle cx="44" cy="8" r="2.2" fill="#9AA8BF"/>
+    <text x="53" y="10.5" font-size="7.5" fill="#475569" font-weight="700">개선 전 (평균 1.33%)</text>
+
+    <line x1="139" y1="8" x2="151" y2="8" stroke="#2F6FDE" stroke-width="2"/>
+    <circle cx="145" cy="8" r="2.2" fill="#2F6FDE"/>
+    <text x="154" y="10.5" font-size="7.5" fill="#14284B" font-weight="700">개선 후 (안정 0.48%)</text>
+
+    <text x="34.0" y="132" text-anchor="middle" font-size="7.5" fill="#475569">1</text><text x="79.8" y="132" text-anchor="middle" font-size="7.5" fill="#475569">3</text><text x="125.6" y="132" text-anchor="middle" font-size="7.5" fill="#475569">5</text><text x="171.3" y="132" text-anchor="middle" font-size="7.5" fill="#475569">7</text><text x="217.1" y="132" text-anchor="middle" font-size="7.5" fill="#475569">9</text><text x="240.0" y="132" text-anchor="middle" font-size="7.5" fill="#475569">10</text>
+    <text x="137" y="145" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14284B">측정 구간 (10분할)</text>
+    <text x="9" y="70" transform="rotate(-90 9 70)" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14284B">변동계수 CV (%)</text>
+  </svg>
+                <div class="fig-cap">그림 6. 개선 전 · 후 구간별 정지 CV 추이</div>
+              </div>
+
+              <div class="fig-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div class="fig7-wrap">
+                  <div><svg viewBox="0 0 215 148" style="width:100%; height:auto; display:block; background:#FFFFFF;">
+    <text x="28" y="122.5" text-anchor="end" font-size="7.5" fill="#475569">0</text><line x1="32" y1="94.5" x2="207" y2="94.5" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="28" y="97.0" text-anchor="end" font-size="7.5" fill="#475569">5</text><line x1="32" y1="69.0" x2="207" y2="69.0" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="28" y="71.5" text-anchor="end" font-size="7.5" fill="#475569">10</text><line x1="32" y1="43.5" x2="207" y2="43.5" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="28" y="46.0" text-anchor="end" font-size="7.5" fill="#475569">15</text><line x1="32" y1="18.0" x2="207" y2="18.0" stroke="#E3EAF6" stroke-width="0.9" stroke-dasharray="3,2"/><text x="28" y="20.5" text-anchor="end" font-size="7.5" fill="#475569">20</text>
+    <line x1="32" y1="18" x2="32" y2="120" stroke="#9AA8BF" stroke-width="1"/>
+    <line x1="32" y1="120" x2="207" y2="120" stroke="#9AA8BF" stroke-width="1"/>
+    <rect x="40.2" y="32.2" width="19" height="87.8" fill="#9AA8BF" rx="1"/><text x="49.7" y="29.2" text-anchor="middle" font-size="7.2" font-weight="700" fill="#475569">17.22</text><rect x="63.2" y="118.5" width="19" height="1.5" fill="#2F6FDE" rx="1"/><text x="72.7" y="116.0" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14284B">0.00</text><text x="61.2" y="131" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14284B">미연결률</text><rect x="98.5" y="98.0" width="19" height="22.0" fill="#9AA8BF" rx="1"/><text x="108.0" y="95.0" text-anchor="middle" font-size="7.2" font-weight="700" fill="#475569">4.31</text><rect x="121.5" y="118.5" width="19" height="1.5" fill="#2F6FDE" rx="1"/><text x="131.0" y="116.0" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14284B">0.00</text><text x="119.5" y="131" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14284B">오탐률</text><rect x="156.8" y="113.2" width="19" height="6.8" fill="#9AA8BF" rx="1"/><text x="166.3" y="110.2" text-anchor="middle" font-size="7.2" font-weight="700" fill="#475569">1.33</text><rect x="179.8" y="116.9" width="19" height="3.1" fill="#2F6FDE" rx="1"/><text x="189.3" y="112.9" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14284B">0.61</text><text x="177.8" y="131" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14284B">정지 CV</text>
+    <!-- Legend top-left inside -->
+    <rect x="38" y="4" width="9" height="6" fill="#9AA8BF" rx="1"/>
+    <text x="50" y="9.5" font-size="7.5" font-weight="700" fill="#475569">개선 전</text>
+    <rect x="90" y="4" width="9" height="6" fill="#2F6FDE" rx="1"/>
+    <text x="102" y="9.5" font-size="7.5" font-weight="700" fill="#14284B">개선 후</text>
+    <text x="9" y="69" transform="rotate(-90 9 69)" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14284B">비율 · 변동계수 (%)</text>
+  </svg></div>
+                  <div class="stat-callout">
+                    <div class="stat-title">핵심 개선 수치</div>
+                    <div class="stat-item">
+                      <div class="stat-num">−100%</div>
+                      <div class="stat-desc">오탐·미연결 제거<br/>526 → 0건</div>
+                    </div>
+                    <div class="stat-item">
+                      <div class="stat-num">−54%</div>
+                      <div class="stat-desc">정지 거리 CV 축소<br/>1.33 → 0.61%</div>
+                    </div>
+                    <div class="stat-item">
+                      <div class="stat-num">7.22 cm</div>
+                      <div class="stat-desc">음속 보정 c(T) 오차<br/>vs 고정 340 m/s</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="fig-cap">그림 7. 개선 전 · 후 오차율 · CV 비교 (v4)</div>
+              </div>
+            </div>
+
+            <!-- Problem & Solution Table -->
+            <div>
+              <div class="sub-h">문제점 및 해결 방법</div>
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th class="th-prob" style="width:22%;">문제점</th>
+                    <th class="th-prob" style="width:27%;">원인</th>
+                    <th class="th-sol" style="width:31%;">해결 방법</th>
+                    <th class="th-sol" style="width:20%;">개선 결과</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="b-slate">포트 충돌 · UART0 불통</td>
+                    <td>PA 공용 할당 깨짐 · ISP↔PE0/PE1 간섭</td>
+                    <td>PA/PC·PD·PB/PG 완전 분리 · 업로드 후 ISP 분리</td>
+                    <td class="b-blue">깨짐 0건 · 통신 100%</td>
+                  </tr>
+                  <tr>
+                    <td class="b-slate">초음파 미연결 크로스토크</td>
+                    <td>ECHO 플로팅 시 TRIG 간섭(3~9cm 오탐)</td>
+                    <td>측정 전 풀업 플로팅 검사 + 5µs 차단 로직</td>
+                    <td class="b-blue">오탐 526→0건 (−100%)</td>
+                  </tr>
+                  <tr>
+                    <td class="b-slate">부저 잡음 · 택트 고착</td>
+                    <td>수동 부저 DC 구동 · 4핀 인접 다리 오결선</td>
+                    <td>Timer3/tone() 3종 분리 · 대각선 2핀 결선</td>
+                    <td class="b-blue">3종 분리 · 오탐 0건</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 결론 및 향후 발전 방향 -->
+        <section class="sec">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-num">4</span>
+              <span class="sec-title">결론 및 향후 발전 방향</span>
+            </div>
+            <span class="sec-sub">목표 달성도 · 한계 · 고도화 로드맵</span>
+          </div>
+          <div class="sec-body">
+            <div>
+              <div class="sub-h">결론</div>
+              <p class="p-txt">KCs 무천공 스마트 안전모(Uno), 중앙 관제 보드(ATmega128), 3D CAD 시뮬레이터, PC 실시간 진단기를 통합 구현하고 4분(1,664샘플) 실측에서 낙하 6회·열사병 3회(40.4°C)·충격 1회를 간섭 없이 검출하며 오탐 0건을 달성하였다.</p>
+            </div>
+
+            <div>
+              <div class="sub-h">목표 대비 달성도</div>
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th style="width:45%;">목표 (개요와 동일)</th>
+                    <th style="width:40%;">실측 결과 (수치)</th>
+                    <th style="width:15%; text-align:center;">달성도</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>무천공 탈부착 · 듀얼 MCU UART0 통합</td>
+                    <td>전 포트 무충돌 · 9600bps 오차 0.0%</td>
+                    <td class="b-blue" style="text-align:center;">● 달성</td>
+                  </tr>
+                  <tr>
+                    <td>초음파 오탐률 0% · 정지 거리 CV ≤ 1.0%</td>
+                    <td>오탐 0.00% (0/7,644) · CV 0.61%</td>
+                    <td class="b-blue" style="text-align:center;">● 달성</td>
+                  </tr>
+                  <tr>
+                    <td>3대 위험(낙하·열사병·충격) 100% 분리 검출</td>
+                    <td>FALL 6회 · HEAT 3회 · 119 1회 (간섭 0건)</td>
+                    <td class="b-blue" style="text-align:center;">● 달성</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style="font-size:6.8pt; color:var(--muted); text-align:right; margin-top:0.8mm;">
+                <span class="b-blue">●</span> 달성 &nbsp;&nbsp; <span style="color:var(--lblue); font-weight:800;">◐</span> 부분 달성 &nbsp;&nbsp; <span style="color:var(--slate); font-weight:800;">○</span> 미달성
+              </div>
+            </div>
+
+            <div class="split-2">
+              <div class="info-pill-box">
+                <div class="sub-h">현재 한계</div>
+                <ul class="ul-tight ul-slate">
+                  <li>HC-SR04 유효 탐지(~2m) 및 음속 한계로 자유낙하 시 잔여 회피 시간 약 0.20초</li>
+                  <li>유선 UART 연결 및 틈새 택트 기반 단발 충격 감지 구조</li>
+                </ul>
+              </div>
+              <div class="info-pill-box">
+                <div class="sub-h">향후 발전 방향</div>
+                <ul class="ul-tight">
+                  <li>광학 ToF/LiDAR(VL53L1X) 교체로 4m+ 원거리·고속 선제 회피 확보</li>
+                  <li>3축 가속도계(MPU-6050) 도입으로 자유낙하·다방향 충격량 정밀 계측</li>
+                  <li>BLE/LoRa 무선 통신 및 SMD PCB 일체화로 다중 작업자 동시 관제</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- BOTTOM TEAM ROLE STRIP -->
+    <footer class="footer">
+      <div><strong>팀원 역할:</strong> 한승완(팀장) 듀얼 MCU 설계·UART0 연동·검증 &nbsp;·&nbsp; 한민서 무천공 외피·체감온도 LUT·PC 진단기 &nbsp;·&nbsp; 한성우 3D CAD·웹 시뮬레이터·펌웨어·데이터 분석 &nbsp;·&nbsp; 유진혁 센서 선정·포트 무충돌 배선·HW 조립</div>
+      <div><strong>D4 (4팀)</strong> · 2026-12</div>
+    </footer>
+  </div>
+</body>
+</html>

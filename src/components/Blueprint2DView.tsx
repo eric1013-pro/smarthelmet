@@ -165,12 +165,12 @@ export function Blueprint2DView({
     { no: '1', name: 'KCs ABE 안전모 모체', spec: '282×222×162 (무천공)', mat: 'ABS / PC', qty: '1' },
     { no: '2', name: '폴리곤 마감 케이스', spec: '2V 지오데식 탈착 외피', mat: '크라프트 골판지', qty: '1' },
     { no: '3', name: 'Arduino Uno R3 MCU', spec: 'ATmega328P / CH340', mat: 'FR-4 PCB', qty: '1' },
-    { no: '4', name: '초음파 거리 센서', spec: 'HC-SR04 (상부·후면)', mat: 'PCB / Al', qty: '2' },
+    { no: '4', name: '상단 낙하 초음파 센서', spec: 'HC-SR04 (후방 #2 제거)', mat: 'PCB / Al', qty: '1' },
     { no: '5', name: '능동 피에조 부저', spec: 'DC 5V / 85dB @ 10cm', mat: 'ABS / Piezo', qty: '1' },
     { no: '6', name: '5방향 택트 스위치', spec: '12×12mm + 원형 캡', mat: 'PA66 / Cu', qty: '5' },
-    { no: '7', name: '양방향 경고 LED·저항', spec: 'Ø5 적3·녹3 / 220Ω', mat: 'Epoxy', qty: '6' },
-    { no: '8', name: '클립형 림·아치 프레임', spec: '4점 비파괴 클램프', mat: 'PETG / TPU', qty: '1' },
-    { no: '9', name: '리튬이온 전원 모듈', spec: '5V 2500mAh 파우치', mat: 'Li-Ion', qty: '1' },
+    { no: '7', name: '단일 적색 경고 LED', spec: 'Ø5 적1 / 220Ω (녹 제거)', mat: 'Epoxy', qty: '1' },
+    { no: '8', name: '내·외부 온습도 센서', spec: 'DHT22/11 (A0 · PF1)', mat: 'Polymer / PCB', qty: '2' },
+    { no: '9', name: '클립 림 · 5V 전원 모듈', spec: 'PETG 클램프 · 2500mAh', mat: 'PETG / Li-Ion', qty: '1' },
   ];
 
   // Shared Third-Angle Orthographic Projection Coordinates
@@ -583,16 +583,14 @@ export function Blueprint2DView({
               <path d="M -88 -12 Q -46 -44 0 -46 Q 46 -44 88 -12" fill="none" stroke={p.inkMid} strokeWidth="0.8" />
               <path d="M -88 12 Q -46 42 0 44 Q 46 42 88 12" fill="none" stroke={p.inkMid} strokeWidth="0.8" />
 
-              {/* Exposed Arduino Hardware — Top View */}
-              {/* Rear Exposed Arduino Uno R3 + Battery + HC-SR04 #2 (-Y = Rear) */}
+              {/* Exposed Arduino Hardware — Top View (Rear HC-SR04 #2 & Green LED removed) */}
+              {/* Rear Exposed Arduino Uno R3 + Battery (-Y = Rear) */}
               <rect x="-34" y="-142" width="68" height="24" fill="none" stroke={p.ink} strokeWidth="1.5" />
               {/* Uno R3 female pin headers detail */}
               <rect x="-26" y="-138" width="52" height="4" fill="none" stroke={p.inkMid} strokeWidth="0.7" />
               <rect x="-26" y="-124" width="52" height="4" fill="none" stroke={p.inkMid} strokeWidth="0.7" />
-              {/* Rear HC-SR04 #2 projecting backward */}
-              <rect x="-18" y="-151" width="36" height="9" fill="none" stroke={p.ink} strokeWidth="1.2" />
               {/* Rear Tactile Switch SW2 (South) */}
-              <rect x="-8" y="-158" width="16" height="7" fill="none" stroke={p.ink} strokeWidth="1.1" />
+              <rect x="-8" y="-152" width="16" height="8" fill="none" stroke={p.ink} strokeWidth="1.1" />
 
               {/* Crown HC-SR04 #1 (twin Ø16 transducers) + Active Buzzer + Crown Switch SW5 */}
               <rect x="-22" y="-26" width="44" height="24" fill="none" stroke={p.ink} strokeWidth="1.4" />
@@ -610,13 +608,8 @@ export function Blueprint2DView({
               <rect x="92" y="-8" width="10" height="16" fill="none" stroke={p.ink} strokeWidth="1.2" />
               <rect x="-102" y="-8" width="10" height="16" fill="none" stroke={p.ink} strokeWidth="1.2" />
 
-              {/* 6 Bidirectional LEDs (3 pairs: Front, Left, Right) */}
-              <circle cx="-20" cy="112" r="3" fill="none" stroke={p.ink} strokeWidth="1.2" />
-              <circle cx="20" cy="112" r="3" fill="none" stroke={p.ink} strokeWidth="1.2" />
-              <circle cx="88" cy="36" r="3" fill="none" stroke={p.ink} strokeWidth="1.2" />
-              <circle cx="84" cy="48" r="3" fill="none" stroke={p.ink} strokeWidth="1.2" />
-              <circle cx="-88" cy="36" r="3" fill="none" stroke={p.ink} strokeWidth="1.2" />
-              <circle cx="-84" cy="48" r="3" fill="none" stroke={p.ink} strokeWidth="1.2" />
+              {/* Single Centered Front Red Warning LED (D11 · Green LED Removed) */}
+              <circle cx="0" cy="108" r="3.4" fill="none" stroke={p.ink} strokeWidth="1.3" />
 
               {/* Optional Kit Sensors */}
               {modularConfig.includeDht11 && (
@@ -815,10 +808,9 @@ export function Blueprint2DView({
               <rect x="6" y="-164" width="11" height="8" fill="none" stroke={p.ink} strokeWidth="1.25" />
               <rect x="-38" y="-150" width="12" height="10" fill="none" stroke={p.ink} strokeWidth="1.1" />
 
-              {/* Front North Tactile Switch SW1 + Front Red/Green LEDs */}
+              {/* Front North Tactile Switch SW1 + Single Front Red LED (D11 · Green D12 removed) */}
               <rect x="-8" y="-22" width="16" height="13" fill="none" stroke={p.ink} strokeWidth="1.3" />
-              <circle cx="-22" cy="-16" r="3.2" fill="none" stroke={p.ink} strokeWidth="1.2" />
-              <circle cx="22" cy="-16" r="3.2" fill="none" stroke={p.ink} strokeWidth="1.2" />
+              <circle cx="0" cy="-32" r="3.6" fill="none" stroke={p.ink} strokeWidth="1.3" />
 
               {/* Side East/West Tactile Switches */}
               <rect x="-102" y="-24" width="8" height="16" fill="none" stroke={p.ink} strokeWidth="1.25" />
@@ -973,16 +965,13 @@ export function Blueprint2DView({
               <rect x="16" y="-148" width="16" height="12" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.2" />
               <rect x="-36" y="-144" width="14" height="10" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.2" />
 
-              {/* Exposed Rear Electronics Stack (Right Side = +X: 2500mAh Li-Ion + Arduino Uno R3 + HC-SR04 #2) */}
+              {/* Exposed Rear Electronics Stack (2500mAh Li-Ion + Arduino Uno R3; Rear HC-SR04 #2 removed) */}
               {/* 2500mAh Battery Pack */}
               <rect x="122" y="-44" width="14" height="46" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.3" />
               {/* Arduino Uno R3 Board */}
               <rect x="139" y="-50" width="16" height="58" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.5" />
               {/* USB-B & Barrel Jack on bottom of Uno */}
               <rect x="142" y="8" width="10" height="8" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.1" />
-              {/* Rear HC-SR04 #2 facing backward (+X) */}
-              <rect x="155" y="-42" width="10" height="26" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.3" />
-              <rect x="165" y="-38" width="7" height="18" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.1" />
               {/* Rear South Tactile Switch SW2 */}
               <rect x="155" y="-10" width="9" height="12" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.1" />
 
@@ -1011,9 +1000,8 @@ export function Blueprint2DView({
                     stroke={p.polyOuter}
                     strokeWidth="1.45"
                   />
-                  {/* Acoustic Aperture Cutout Marks on Polygon Cover (Crown #1 & Rear #2) */}
+                  {/* Crown Acoustic Aperture Cutout Mark on Polygon Cover (Rear #2 cutout removed) */}
                   <rect x="-16" y="-182" width="32" height="12" fill={p.sheetBg} stroke={p.polyOuter} strokeWidth="1.1" />
-                  <rect x="169" y="-44" width="14" height="30" fill={p.sheetBg} stroke={p.polyOuter} strokeWidth="1.1" />
                 </g>
               )}
 
@@ -1127,17 +1115,12 @@ export function Blueprint2DView({
               <rect x="-34" y="-24" width="9" height="9" fill="none" stroke={p.ink} strokeWidth="1.0" />
               <text x="2" y="-39" textAnchor="middle" fill={p.inkMid} fontSize="7.2" fontFamily="JetBrains Mono, monospace">UNO R3</text>
 
-              {/* Rear HC-SR04 #2 Twin Ultrasonic Transducers (Ø16) */}
-              <rect x="-24" y="-86" width="48" height="22" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.4" />
-              <circle cx="-11" cy="-75" r="7" fill="none" stroke={p.ink} strokeWidth="1.3" />
-              <circle cx="11" cy="-75" r="7" fill="none" stroke={p.ink} strokeWidth="1.3" />
-
-              {/* Rear Tactile Switch SW2 + Crown Transducers Silhouette */}
+              {/* Rear Tactile Switch SW2 + Crown Transducers Silhouette (Rear HC-SR04 #2 removed) */}
               <rect x="-7" y="-2" width="14" height="10" fill={p.sheetBg} stroke={p.ink} strokeWidth="1.2" />
               <rect x="-17" y="-154" width="11" height="10" fill="none" stroke={p.ink} strokeWidth="1.2" />
               <rect x="6" y="-154" width="11" height="10" fill="none" stroke={p.ink} strokeWidth="1.2" />
 
-              {/* REMOVABLE GEODESIC POLYGON FINISHING CASE (Rear Faceted Profile + Acoustic Cutout) */}
+              {/* REMOVABLE GEODESIC POLYGON FINISHING CASE (Rear Faceted Profile) */}
               {showPolygonCover && (
                 <g>
                   <polygon
@@ -1147,20 +1130,9 @@ export function Blueprint2DView({
                     strokeWidth="1.4"
                     strokeDasharray="12 2.5 2 2.5 2 2.5"
                   />
-                  {/* Rear Ultrasonic Cutout Window on Polygon Cover */}
-                  <rect
-                    x="-28"
-                    y="-90"
-                    width="56"
-                    height="30"
-                    fill="none"
-                    stroke={p.polyOuter}
-                    strokeWidth="1.15"
-                  />
                   {/* Facet Seam Lines */}
                   <g stroke={p.polySeam} strokeWidth="0.65" strokeDasharray="6 3">
-                    <line x1="-112" y1="-76" x2="-28" y2="-76" />
-                    <line x1="28" y1="-76" x2="112" y2="-76" />
+                    <line x1="-112" y1="-76" x2="112" y2="-76" />
                     <line x1="-78" y1="-142" x2="-34" y2="-130" />
                     <line x1="-34" y1="-130" x2="34" y2="-130" />
                     <line x1="34" y1="-130" x2="78" y2="-142" />
@@ -1175,24 +1147,6 @@ export function Blueprint2DView({
               {/* Rear Dimensions */}
               {showDimensions && (
                 <g stroke={p.dim} strokeWidth="0.75" fill={p.dim} fontFamily="JetBrains Mono, monospace" fontSize="9.5">
-                  <line x1="-24" y1="-86" x2="-24" y2="-112" />
-                  <line x1="24" y1="-86" x2="24" y2="-112" />
-                  <line
-                    x1="-24"
-                    y1="-106"
-                    x2="24"
-                    y2="-106"
-                    markerStart="url(#cadArrowStart)"
-                    markerEnd="url(#cadArrowEnd)"
-                  />
-                  <rect x="-15" y="-114" width="30" height="12" fill={p.sheetBg} stroke="none" />
-                  <text x="0" y="-104.5" textAnchor="middle">45</text>
-
-                  {/* Transducer Diameter Ø16 */}
-                  <line x1="17" y1="-78" x2="132" y2="-108" markerStart="url(#cadArrowStart)" />
-                  <line x1="132" y1="-108" x2="190" y2="-108" />
-                  <text x="161" y="-112" textAnchor="middle">2-Ø16</text>
-
                   {/* Arduino Uno R3 Width 68.6 mm */}
                   <line x1="-36" y1="-4" x2="-36" y2="54" />
                   <line x1="36" y1="-4" x2="36" y2="54" />
@@ -1235,10 +1189,10 @@ export function Blueprint2DView({
                 <text x="0" y="60">3. 안전모 모체(품번 1)는 무천공·비파괴 클립 체결 원칙.</text>
                 <text x="0" y="78">4. 내부 완충 공간 36±2mm 유지 (KCs ABE 규정 25~50mm).</text>
                 <text x="0" y="96">5. 폴리곤 마감 케이스(품번 2)는 노출 센서·배선 최종 마감용</text>
-                <text x="16" y="112">탈부착 지오데식 외피이며 상부·후면 초음파 개구부 확보.</text>
+                <text x="16" y="112">탈부착 지오데식 외피이며 상부 초음파 개구부 확보 (후방·녹색 LED 제거).</text>
                 <text x="0" y="130">6. 아두이노 센서 실장 제원 (실시간 계산 반영):</text>
                 <text x="16" y="147">
-                  · 총중량: {weightMetrics.totalG}g (모체 390g + 모듈 {weightMetrics.addonModuleG}g)
+                  · 총중량: {weightMetrics.totalG}g (모체 410g + 모듈 {weightMetrics.addonModuleG}g)
                 </text>
                 <text x="16" y="164">
                   · 무게중심 편심: {weightMetrics.cogOffsetMm}mm / 목부하 {weightMetrics.neckTorqueNm} N·m
@@ -1247,7 +1201,7 @@ export function Blueprint2DView({
                   · 소비전력: {powerMetrics.totalPowerMw}mW / 2500mAh 구동 {powerMetrics.batteryHours}h
                 </text>
                 <text x="16" y="198">
-                  · 확장 슬롯: DHT11[{modularConfig.includeDht11 ? '장착' : '미장착'}] MQ-2[{modularConfig.includeMq2 ? '장착' : '미장착'}] KY-037[{modularConfig.includeKy037 ? '장착' : '미장착'}]
+                  · 확장 슬롯: DHT22/11[{modularConfig.includeDht11 ? '장착' : '미장착'}] MQ-2[{modularConfig.includeMq2 ? '장착' : '미장착'}] KY-037[{modularConfig.includeKy037 ? '장착' : '미장착'}]
                 </text>
               </g>
             </g>
