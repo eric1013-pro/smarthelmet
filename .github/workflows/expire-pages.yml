@@ -1,0 +1,76 @@
+name: Expire GitHub Pages Demo After 1 Month
+
+on:
+  schedule:
+    # Runs at 2027-01-09 00:00 KST (2027-01-08 15:00 UTC)
+    - cron: '0 15 8 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  expire-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check expiration date (2027-01-09 KST or manual trigger)
+        id: check
+        run: |
+          NOW_UTC=$(date -u +%s)
+          EXPIRY_UTC=$(date -u -d "2027-01-08 15:00:00" +%s)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$NOW_UTC" -ge "$EXPIRY_UTC" ]; then
+            echo "should_expire=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_expire=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate expired static notice
+        if: steps.check.outputs.should_expire == 'true'
+        run: |
+          mkdir -p expired
+          cat > expired/index.html <<'EOF'
+          <!doctype html>
+          <html lang="ko">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>SmartHelmet CAD — 열람 기간 만료</title>
+            <style>
+              body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f8fafc; font-family: "Malgun Gothic", sans-serif; color: #0f172a; padding: 24px; }
+              .card { max-width: 440px; width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
+              .badge { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 999px; background: #f1f5f9; color: #334155; font-weight: 700; font-size: 13px; margin-bottom: 12px; }
+              h1 { font-size: 18px; margin: 0 0 10px; }
+              p { font-size: 14px; color: #475569; line-height: 1.6; margin: 0 0 8px; }
+              .meta { font-size: 12px; color: #94a3b8; margin-top: 12px; }
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <div class="badge">D4</div>
+              <h1>웹 시연 링크 열람 기간이 만료되었습니다</h1>
+              <p>본 페이지(GitHub Pages)는 <strong>2026년 2학기 임베디드시스템 Term Project</strong> 발표 기간 종료(<strong>2027.01.08</strong>)에 따라 공개 열람이 종료되었습니다.</p>
+              <div class="meta">강남대학교 ICT융합공학부 · D4 (4팀)</div>
+            </div>
+          </body>
+          </html>
+          EOF
+
+      - name: Configure Pages
+        if: steps.check.outputs.should_expire == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload expired notice artifact
+        if: steps.check.outputs.should_expire == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./expired
+
+      - name: Deploy expired notice to GitHub Pages
+        if: steps.check.outputs.should_expire == 'true'
+        uses: actions/deploy-pages@v4

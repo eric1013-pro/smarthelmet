@@ -1402,7 +1402,7 @@ const html = `<!DOCTYPE html>
               </div>
               <div class="qr-card">
                 ${qrSvg}
-                <div class="qr-lbl">웹 3D CAD · 시뮬레이터<br/>eric1013-pro.github.io</div>
+                <div class="qr-lbl">웹 3D CAD · 시뮬레이터<br/>(~27.01.08 열람)</div>
               </div>
             </div>
           </div>
@@ -1594,8 +1594,8 @@ const html = `<!DOCTYPE html>
                 <div class="sub-h">향후 발전 방향</div>
                 <ul class="ul-tight">
                   <li>광학 ToF/LiDAR(VL53L1X) 교체로 4m+ 원거리·고속 선제 회피 확보</li>
-                  <li>3축 가속도계(MPU-6050) 도입으로 자유낙하·다방향 충격량 정밀 계측</li>
-                  <li>BLE/LoRa 무선 통신 및 SMD PCB 일체화로 다중 작업자 동시 관제</li>
+                  <li>3축 가속도계(MPU-6050)·BLE/LoRa 무선·SMD PCB 일체화로 다중 관제</li>
+                  <li>무천공 모듈화 구조를 발전시켜 건설 현장뿐 아니라 일상 속 자전거·스마트 모빌리티 헬멧으로 확대 적용</li>
                 </ul>
               </div>
             </div>
