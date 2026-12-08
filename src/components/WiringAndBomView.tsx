@@ -252,9 +252,16 @@ const WIRE_HARNESS_ROWS: WireHarnessRow[] = [
 ];
 
 function resolvePublicAsset(relativePath: string): string {
+  const clean = relativePath.replace(/^\/+/, '');
+  if (typeof window !== 'undefined') {
+    const inlineMap = (window as unknown as { __STANDALONE_ASSETS__?: Record<string, string> }).__STANDALONE_ASSETS__;
+    if (inlineMap && inlineMap[clean]) {
+      return inlineMap[clean];
+    }
+  }
   const base = import.meta.env.BASE_URL || './';
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
-  return `${normalizedBase}${relativePath.replace(/^\/+/, '')}`;
+  return `${normalizedBase}${clean}`;
 }
 
 export function WiringAndBomView({

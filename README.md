@@ -35,6 +35,7 @@ npm run dev
 * 타입 검사: `npm run lint`
 * 공학 단위 테스트: `npm test`
 * 프로덕션 빌드: `npm run build`
+* 오프라인 단일 HTML 실행본 빌드: `npm run build:standalone` → [SmartHelmet_CAD.html](SmartHelmet_CAD.html) (인터넷·서버 없이 더블클릭 즉시 실행)
 
 ---
 
